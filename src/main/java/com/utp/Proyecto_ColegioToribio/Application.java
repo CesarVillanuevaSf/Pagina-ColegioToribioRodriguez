@@ -1,4 +1,4 @@
-package Proyecto_ColegioToribio;
+package com.utp.Proyecto_ColegioToribio;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
