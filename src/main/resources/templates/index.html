@@ -1,30 +1,48 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Colegio Toribio Rodríguez de Mendoza</title>
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ac2638"><meta name="description" content="Portal escolar de la I.E. N.° 135 Toribio Rodríguez de Mendoza: gestión académica y biblioteca digital.">
+  <title>Inicio | I.E. N.° 135 Toribio Rodríguez de Mendoza</title>
+  <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
+  <link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}">
+  <script defer th:src="@{/js/colegio.js}"></script>
 </head>
-<body>
+<body class="antialiased">
 <header th:replace="~{fragments/navegacion :: publica}"></header>
 <main>
-    <section class="hero">
-        <div class="hero-inner">
-            <p class="eyebrow">Comunidad educativa</p>
-            <h1>Toribio Rodríguez<br>de Mendoza<span>.</span></h1>
-            <p>Portal institucional del colegio. Consulta el catálogo de la biblioteca y accede a las herramientas de gestión escolar con tu cuenta.</p>
-            <a class="button button-yellow" th:href="@{/panel}">Entrar al portal <span aria-hidden="true">→</span></a>
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="hero-shell mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow hero-eyebrow"><span class="status-dot" aria-hidden="true"></span> Portal de la comunidad educativa</p>
+        <h1 id="titulo-hero">Educamos hoy,<br><span>construimos</span> el mañana.</h1>
+        <p class="hero-lede">Bienvenidos al portal de la I.E. N.° 135 Toribio Rodríguez de Mendoza. Información escolar, gestión académica y recursos de lectura en un mismo lugar.</p>
+        <div class="hero-actions flex flex-wrap gap-3">
+          <a class="button button-white" th:href="@{/panel}">Ingresar al portal <span aria-hidden="true">↗</span></a>
+          <a class="button button-glass" th:href="@{/nosotros}">Conoce el colegio <span aria-hidden="true">→</span></a>
         </div>
-    </section>
-    <section class="content" aria-labelledby="accesos">
-        <h2 id="accesos">Servicios escolares</h2>
-        <div class="cards">
-            <a class="card" th:href="@{/biblioteca}"><h3>Biblioteca digital</h3><p>Explora el catálogo de libros del colegio.</p><span aria-hidden="true">→</span></a>
-            <a class="card" th:href="@{/panel}"><h3>Gestión escolar</h3><p>Entra al panel para ver los módulos disponibles para tu cuenta.</p><span aria-hidden="true">→</span></a>
+        <div class="hero-qualities"><span>Educación</span><span>Comunidad</span><span>Innovación</span></div>
+      </div>
+      <div class="hero-visual" data-reveal>
+        <div class="visual-surface">
+          <img class="school-photo" th:src="@{/img/fachada-colegio.webp}" alt="Fachada de la I.E. N.° 135 Toribio Rodríguez de Mendoza" loading="eager">
+          <div class="photo-shade"></div>
+          <div class="photo-badge"><img th:src="@{/img/escudo-colegio.webp}" alt="Escudo del colegio" width="110" height="110"><div><strong>I.E. N.° 135</strong><span>San Juan de Lurigancho, Lima</span></div></div>
         </div>
-    </section>
+        <div class="visual-orbit" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="hero-bottom-line" aria-hidden="true"></div>
+  </section>
+  <section class="content content-services" aria-labelledby="accesos" data-reveal>
+    <div class="section-heading"><div><p class="eyebrow">Todo en un solo lugar</p><h2 id="accesos">Servicios para nuestra comunidad</h2></div><p>Herramientas sencillas para acompañar el día a día de estudiantes y docentes.</p></div>
+    <div class="cards">
+      <a class="card service-card" th:href="@{/biblioteca}"><span class="service-icon" aria-hidden="true">▤</span><div><h3>Biblioteca digital</h3><p>Explora los títulos y materiales disponibles en el catálogo escolar.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
+      <a class="card service-card" th:href="@{/panel}"><span class="service-icon" aria-hidden="true">▦</span><div><h3>Gestión académica</h3><p>Accede a tu panel y a las funciones autorizadas para tu cuenta.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
+      <a class="card service-card" th:href="@{/agenda}"><span class="service-icon" aria-hidden="true">▣</span><div><h3>Agenda escolar</h3><p>Consulta actividades y eventos programados por la institución.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="content" data-reveal><div class="closing-strip"><div><p class="eyebrow">Nuestra identidad</p><h2>Educando con amor y libertad.</h2><p>Una comunidad que aprende, comparte y crece.</p></div><a class="button button-red" th:href="@{/servicios}">Descubrir los servicios <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
-</body>
-</html>
+</body></html>

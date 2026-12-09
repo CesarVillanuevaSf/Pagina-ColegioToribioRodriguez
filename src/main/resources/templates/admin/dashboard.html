@@ -1,37 +1,23 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Administración escolar | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-</head>
-<body>
-<header class="site-header">
-    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
-    <form th:action="@{/logout}" method="post">
-        <button class="button button-dark" type="submit">Cerrar sesión</button>
-    </form>
-</header>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel de indicadores | Colegio Toribio</title>
+<link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}"><link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}"><script defer th:src="@{/js/colegio.js}"></script></head>
+<body class="antialiased"><header th:replace="~{fragments/navegacion :: interna}"></header>
 <main>
-    <section class="banner"><div class="content"><h1>Administración escolar</h1></div></section>
-    <section class="content" aria-labelledby="resumen">
-        <h2 id="resumen">Resumen del colegio</h2>
-        <dl class="cards">
-            <div class="card"><dt>Alumnos</dt><dd class="metric" th:text="${indicadores.alumnos}"></dd></div>
-            <div class="card"><dt>Docentes</dt><dd class="metric" th:text="${indicadores.docentes}"></dd></div>
-            <div class="card"><dt>Libros activos</dt><dd class="metric" th:text="${indicadores.libros}"></dd></div>
-            <div class="card"><dt>Registros de asistencia</dt><dd class="metric" th:text="${indicadores.asistencias}"></dd></div>
-        </dl>
-        <nav class="module-links" aria-label="Módulos del colegio">
-            <a class="button button-dark" th:href="@{/admin/docentes}">Docentes</a>
-            <a class="button button-dark" th:href="@{/admin/biblioteca}">Gestionar biblioteca</a>
-            <a class="button button-dark" th:href="@{/admin/usuarios}">Cuentas escolares</a>
-            <a class="button button-dark" th:href="@{/biblioteca}">Biblioteca digital</a>
-            <a class="button button-dark" th:href="@{/admin/agenda}">Gestionar agenda</a>
-            <a class="button button-red" th:href="@{/asistencia}">Asistencia</a>
-        </nav>
-    </section>
-</main>
-</body>
-</html>
+<section class="banner"><div class="content banner-inner" data-reveal><p class="eyebrow">Información institucional</p><h1>Panel de indicadores</h1><p>Una vista general de los registros disponibles en el colegio.</p></div></section>
+<section class="content" data-reveal><div class="section-heading"><div><p class="eyebrow">Resumen</p><h2>El colegio en números</h2></div><p>Los valores provienen de la base de datos.</p></div>
+<dl class="metric-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+<div class="metric-card"><dt>Alumnos registrados</dt><dd class="metric" th:text="${indicadores.alumnos}">0</dd><span class="metric-icon" aria-hidden="true">◈</span></div>
+<div class="metric-card"><dt>Docentes</dt><dd class="metric" th:text="${indicadores.docentes}">0</dd><span class="metric-icon" aria-hidden="true">◎</span></div>
+<div class="metric-card"><dt>Libros activos</dt><dd class="metric" th:text="${indicadores.libros}">0</dd><span class="metric-icon" aria-hidden="true">▤</span></div>
+<div class="metric-card"><dt>Registros de asistencia</dt><dd class="metric" th:text="${indicadores.asistencias}">0</dd><span class="metric-icon" aria-hidden="true">✓</span></div>
+</dl></section>
+<section class="content content-section" sec:authorize="hasRole('ADMIN')" data-reveal><div class="section-heading"><div><p class="eyebrow">Administración</p><h2>Módulos de gestión</h2></div></div>
+<div class="cards">
+<a class="card service-card" th:href="@{/admin/docentes}"><span class="service-icon">◎</span><div><h3>Equipo docente</h3><p>Directorio y especialidades.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:href="@{/admin/biblioteca}"><span class="service-icon">▤</span><div><h3>Gestionar biblioteca</h3><p>Administración del catálogo.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:href="@{/admin/usuarios}"><span class="service-icon">◉</span><div><h3>Cuentas escolares</h3><p>Usuarios y roles registrados.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:href="@{/admin/agenda}"><span class="service-icon">▣</span><div><h3>Gestionar agenda</h3><p>Actividades institucionales.</p></div><span class="card-arrow">↗</span></a>
+</div></section>
+<section class="content" sec:authorize="hasRole('DIRECTOR')"><p class="notice">Como director, puedes consultar este resumen y los registros de asistencia. Las funciones de edición siguen restringidas al personal autorizado.</p><a class="button button-red" th:href="@{/asistencia}">Consultar asistencia ↗</a></section>
+</main><footer th:replace="~{fragments/navegacion :: pie}"></footer></body></html>

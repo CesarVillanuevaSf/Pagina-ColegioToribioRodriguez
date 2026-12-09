@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
     <title>Mi perfil | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
     <link rel="stylesheet" th:href="@{/css/colegio.css}">
+    <script defer th:src="@{/js/colegio.js}"></script>
 </head>
-<body>
-<header class="site-header">
-    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
-    <a th:href="@{/panel}">Volver al panel</a>
-</header>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
 <main class="access-page">
     <section class="access-card">
         <h1>Mi perfil</h1>
@@ -24,5 +24,6 @@
         </form>
     </section>
 </main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>
 </html>

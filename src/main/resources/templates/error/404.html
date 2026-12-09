@@ -3,10 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
     <title>Página no encontrada | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
     <link rel="stylesheet" th:href="@{/css/colegio.css}">
+    <script defer th:src="@{/js/colegio.js}"></script>
 </head>
-<body>
+<body class="antialiased">
 <header th:replace="~{fragments/navegacion :: publica}"></header>
 <main class="content">
     <h1>Página no encontrada</h1>

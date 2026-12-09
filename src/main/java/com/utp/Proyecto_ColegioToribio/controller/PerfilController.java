@@ -19,7 +19,10 @@ public class PerfilController {
         model.addAttribute("correoUsuario", principal.getName());
         boolean administrador = solicitud.isUserInRole("ADMIN");
         model.addAttribute("esAdministrador", administrador);
-        model.addAttribute("puedeConsultarAsistencia", administrador || solicitud.isUserInRole("DOCENTE"));
+        model.addAttribute("esBibliotecario", solicitud.isUserInRole("BIBLIOTECA"));
+        model.addAttribute("esDirector", solicitud.isUserInRole("DIRECTOR"));
+        model.addAttribute("puedeConsultarAsistencia", administrador
+                || solicitud.isUserInRole("DOCENTE") || solicitud.isUserInRole("DIRECTOR"));
         return "pages/panel";
     }
     

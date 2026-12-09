@@ -32,3 +32,18 @@ build/
 ### VS Code ###
 .vscode/
 /.env
+node_modules/
+.env.local
+
+
+# Variables de entorno
+.env.*
+!.env.example
+
+# Archivos de registro
+*.log
+
+# Archivos temporales
+*.tmp
+.DS_Store
+Thumbs.db
