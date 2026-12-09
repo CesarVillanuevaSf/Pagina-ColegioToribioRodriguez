@@ -1,36 +1,18 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Panel escolar | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-</head>
-<body>
-<header class="site-header">
-    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
-    <form th:action="@{/logout}" method="post">
-        <button class="button button-dark" type="submit">Cerrar sesión</button>
-    </form>
-</header>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi panel | Colegio Toribio</title>
+<link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}"><link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}"><script defer th:src="@{/js/colegio.js}"></script></head>
+<body class="antialiased"><header th:replace="~{fragments/navegacion :: interna}"></header>
 <main>
-    <section class="banner">
-        <div class="content">
-            <p class="eyebrow">Portal escolar</p>
-            <h1>Tu panel</h1>
-            <p>Sesión iniciada como <strong th:text="${correoUsuario}"></strong></p>
-        </div>
-    </section>
-    <section class="content" aria-labelledby="modulos">
-        <h2 id="modulos">Módulos disponibles</h2>
-        <div class="cards">
-            <a class="card" th:href="@{/perfil}"><h3>Mi perfil</h3><p>Consulta tu cuenta y actualiza tu nombre visible.</p><span aria-hidden="true">→</span></a>
-            <a class="card" th:href="@{/agenda}"><h3>Agenda escolar</h3><p>Consulta las próximas actividades del colegio.</p><span aria-hidden="true">→</span></a>
-            <a class="card" th:if="${esAdministrador}" th:href="@{/admin/dashboard}"><h3>Administración</h3><p>Consulta los indicadores del colegio.</p><span aria-hidden="true">→</span></a>
-            <a class="card" th:href="@{/biblioteca}"><h3>Biblioteca digital</h3><p>Consulta los títulos, autores y categorías del catálogo.</p><span aria-hidden="true">→</span></a>
-            <a class="card" th:if="${puedeConsultarAsistencia}" th:href="@{/asistencia}"><h3>Asistencia</h3><p>Consulta los registros de tus cursos o de todo el colegio si eres administrador.</p><span aria-hidden="true">→</span></a>
-        </div>
-    </section>
-</main>
-</body>
-</html>
+<section class="banner"><div class="content banner-inner" data-reveal><p class="eyebrow">Mi espacio escolar</p><h1>Bienvenido a tu panel</h1><p>Tu sesión está activa con <strong th:text="${correoUsuario}">tu cuenta</strong>.</p></div></section>
+<section class="content" data-reveal><div class="section-heading"><div><p class="eyebrow">Accesos rápidos</p><h2>¿Qué quieres hacer hoy?</h2></div><p>Estas opciones se muestran según los permisos de tu cuenta.</p></div>
+<div class="cards">
+<a class="card service-card" th:href="@{/perfil}"><span class="service-icon">◉</span><div><h3>Mi perfil</h3><p>Consulta tus datos y actualiza tu nombre de usuario.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:href="@{/agenda}"><span class="service-icon">▣</span><div><h3>Agenda escolar</h3><p>Revisa las próximas actividades de tu colegio.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:href="@{/biblioteca}"><span class="service-icon">▤</span><div><h3>Biblioteca digital</h3><p>Explora libros y autores del catálogo escolar.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:if="${puedeConsultarAsistencia}" th:href="@{/asistencia}"><span class="service-icon">✓</span><div><h3>Asistencia</h3><p>Consulta los registros disponibles según tu rol.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:if="${esAdministrador or esDirector}" th:href="@{/admin/dashboard}"><span class="service-icon">▥</span><div><h3>Panel de indicadores</h3><p>Revisa un resumen de la actividad académica.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" th:if="${esBibliotecario}" th:href="@{/admin/biblioteca}"><span class="service-icon">⌑</span><div><h3>Gestionar biblioteca</h3><p>Administra los títulos del catálogo digital.</p></div><span class="card-arrow">↗</span></a>
+</div></section>
+</main><footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body></html>

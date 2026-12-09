@@ -25,7 +25,8 @@ public class PortalController {
     @GetMapping("/asistencia")
     public String asistencia(Authentication cuenta, Model model) {
         boolean administrador = cuenta.getAuthorities().stream()
-                .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMIN"));
+                .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMIN")
+                        || autoridad.getAuthority().equals("ROLE_DIRECTOR"));
         model.addAttribute("registros", portal.asistencia(cuenta.getName(), administrador));
         return "pages/asistencia";
     }

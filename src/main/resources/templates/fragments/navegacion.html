@@ -1,15 +1,47 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <header class="site-header" th:fragment="publica">
-    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
-    <nav class="module-links" aria-label="Navegación principal">
-        <a th:href="@{/nosotros}">Nosotros</a>
-        <a th:href="@{/servicios}">Servicios</a>
-        <a th:href="@{/contacto}">Contacto</a>
+  <div class="header-shell mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
+    <a class="brand" th:href="@{/}" aria-label="Colegio Toribio Rodríguez de Mendoza, inicio">
+      <img class="brand-crest" th:src="@{/img/escudo-colegio.webp}" alt="Escudo del colegio" width="48" height="48">
+      <span class="brand-name">I.E. N.° 135 <strong>Toribio Rodríguez de Mendoza</strong><small>Gestión académica y biblioteca digital</small></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-publica"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="nav-publica" aria-label="Navegación institucional">
+      <a th:href="@{/}">Inicio</a>
+      <a th:href="@{/nosotros}">Nosotros</a>
+      <a th:href="@{/servicios}">Servicios</a>
+      <a th:href="@{/contacto}">Contacto</a>
+      <a class="button button-red nav-cta" th:href="@{/panel}">Portal escolar <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="button button-dark" th:href="@{/panel}">Portal escolar <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
-<footer th:fragment="pie">Colegio Toribio Rodríguez de Mendoza</footer>
+<header class="site-header" th:fragment="interna">
+  <div class="header-shell mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
+    <a class="brand" th:href="@{/panel}" aria-label="Volver al panel escolar">
+      <img class="brand-crest" th:src="@{/img/escudo-colegio.webp}" alt="Escudo del colegio" width="48" height="48">
+      <span class="brand-name">I.E. N.° 135 <strong>Portal escolar</strong><small>Toribio Rodríguez de Mendoza</small></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-interna"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="nav-interna" aria-label="Módulos del colegio">
+      <a th:href="@{/panel}">Panel</a>
+      <a th:href="@{/biblioteca}">Biblioteca</a>
+      <a th:href="@{/agenda}">Agenda</a>
+      <a sec:authorize="hasAnyRole('ADMIN','DOCENTE','DIRECTOR')" th:href="@{/asistencia}">Asistencia</a>
+      <a sec:authorize="hasAnyRole('ADMIN','DIRECTOR')" th:href="@{/admin/dashboard}">Administración</a>
+      <a sec:authorize="hasRole('BIBLIOTECA')" th:href="@{/admin/biblioteca}">Gestionar libros</a>
+      <a th:href="@{/perfil}">Mi perfil</a>
+      <form class="logout-form" th:action="@{/logout}" method="post"><button type="submit" class="button button-outline">Salir</button></form>
+    </nav>
+  </div>
+</header>
+<footer class="site-footer" th:fragment="pie">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8 footer-inner">
+    <div class="footer-identidad"><img th:src="@{/img/escudo-colegio.webp}" alt="Escudo institucional" width="52" height="52">
+      <div><strong>I.E. N.° 135 Toribio Rodríguez de Mendoza</strong><p>Educando con amor y libertad</p></div></div>
+    <p>Portal escolar · Gestión académica y biblioteca digital</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -52,6 +52,32 @@ class ApplicationTests {
     private GestionEscolarService gestion;
 
     @Test
+    void protegeRutasSegunRolEscolar() throws Exception {
+        when(portal.indicadores()).thenReturn(new Indicadores(0, 0, 0, 0));
+        when(portal.asistencia("director@example.test", true)).thenReturn(List.of());
+        when(gestion.libros()).thenReturn(List.of());
+
+        mvc.perform(get("/admin/dashboard").with(user("director@example.test").roles("DIRECTOR")))
+                .andExpect(status().isOk());
+        mvc.perform(get("/admin/usuarios").with(user("director@example.test").roles("DIRECTOR")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/asistencia").with(user("director@example.test").roles("DIRECTOR")))
+                .andExpect(status().isOk());
+        mvc.perform(get("/asistencia/registrar").with(user("director@example.test").roles("DIRECTOR")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/admin/biblioteca").with(user("biblioteca@example.test").roles("BIBLIOTECA")))
+                .andExpect(status().isOk());
+        mvc.perform(get("/admin/usuarios").with(user("biblioteca@example.test").roles("BIBLIOTECA")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void sirveEscudoInstitucionalComoRecursoPublico() throws Exception {
+        mvc.perform(get("/img/escudo-colegio.webp"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void muestraPortadaYLoginYProtegePanel() throws Exception {
         mvc.perform(get("/")).andExpect(status().isOk()).andExpect(content().string(containsString("de Mendoza")));
         mvc.perform(get("/login")).andExpect(status().isOk()).andExpect(content().string(containsString("_csrf")));

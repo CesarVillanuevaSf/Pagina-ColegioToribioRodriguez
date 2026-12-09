@@ -13,8 +13,17 @@ public class LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
     @Override
     protected String determineTargetUrl(HttpServletRequest request, HttpServletResponse response,
             Authentication authentication) {
-        boolean administrador = authentication.getAuthorities().stream()
-                .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMIN"));
-        return administrador ? "/admin/dashboard" : "/panel";
+        if (tieneRol(authentication, "ROLE_ADMIN") || tieneRol(authentication, "ROLE_DIRECTOR")) {
+            return "/admin/dashboard";
+        }
+        if (tieneRol(authentication, "ROLE_BIBLIOTECA")) {
+            return "/admin/biblioteca";
+        }
+        return "/panel";
+    }
+
+    private boolean tieneRol(Authentication autenticacion, String rol) {
+        return autenticacion.getAuthorities().stream()
+                .anyMatch(autoridad -> rol.equals(autoridad.getAuthority()));
     }
 }
