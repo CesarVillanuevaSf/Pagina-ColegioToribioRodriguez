@@ -16,14 +16,15 @@ import com.utp.Proyecto_ColegioToribio.repository.UsuarioRepository;
 public class SecurityConfig {
     
     @Bean 
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, LoginSuccessHandler successHandler) throws Exception {
         http 
         .authorizeHttpRequests(reglas -> reglas
-            .requestMatchers("/").permitAll() 
+            .requestMatchers("/", "/error").permitAll() 
             .anyRequest().authenticated() 
         )
         .formLogin(login -> login
             .loginPage("/login") 
+            .successHandler(successHandler)
             .permitAll() 
         );
         return http.build();

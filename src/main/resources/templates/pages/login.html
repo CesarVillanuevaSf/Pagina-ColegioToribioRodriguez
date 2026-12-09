@@ -24,5 +24,8 @@
     <p th:if="${param.error}" role="alert">
         El correo o la contraseña son incorrectos.
     </p>
+    <p th:if="${param.logout}" role="status">
+        Cerraste sesión correctamente.
+    </p>
 </body>
 </html>

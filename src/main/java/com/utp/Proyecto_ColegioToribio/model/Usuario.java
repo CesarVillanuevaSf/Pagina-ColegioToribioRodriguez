@@ -33,4 +33,5 @@ public class Usuario {
     }
     public boolean isActivo(){
         return Integer.valueOf(1).equals(estado);
+    }
 }
