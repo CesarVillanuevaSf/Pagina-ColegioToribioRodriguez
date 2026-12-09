@@ -19,7 +19,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, LoginSuccessHandler successHandler) throws Exception {
         http 
         .authorizeHttpRequests(reglas -> reglas
-            .requestMatchers("/", "/error").permitAll() 
+            .requestMatchers("/", "/nosotros", "/servicios", "/contacto", "/error", "/css/**").permitAll()
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/asistencia", "/asistencia/**").hasAnyRole("ADMIN", "DOCENTE")
             .anyRequest().authenticated() 
         )
         .formLogin(login -> login
@@ -35,7 +37,7 @@ public UserDetailsService userDetailsService(UsuarioRepository usuarios) {
             .map(usuario -> User.withUsername(usuario.getCorreoElectronico())
                     .password(usuario.getHashContrasena())
                     .disabled(!usuario.isActivo())
-                    .roles("USUARIO")
+                    .roles(usuario.getRol() == null ? "USUARIO" : usuario.getRol().getNombre())
                     .build())
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 }

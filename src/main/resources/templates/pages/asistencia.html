@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asistencia | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/panel}">Volver al panel</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Asistencia</h1><p>Últimos registros disponibles para tu cuenta.</p></div></section>
+    <section class="content" aria-label="Registros de asistencia">
+        <p><a class="button button-red" th:href="@{/asistencia/registrar}">Registrar asistencia</a></p>
+        <p class="notice" th:if="${param.guardado}" role="status">Registro guardado.</p>
+        <p class="notice" th:if="${registros.isEmpty()}">Todavía no hay registros de asistencia para mostrar.</p>
+        <div class="table-wrap" th:unless="${registros.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Fecha</th><th scope="col">Curso</th><th scope="col">Grado</th><th scope="col">Sección</th><th scope="col">Estado</th></tr></thead>
+                <tbody>
+                    <tr th:each="registro : ${registros}">
+                        <td th:text="${registro.fecha}"></td>
+                        <td th:text="${registro.curso}"></td>
+                        <td th:text="${registro.grado}"></td>
+                        <td th:text="${registro.seccion}"></td>
+                        <td th:text="${registro.estado}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

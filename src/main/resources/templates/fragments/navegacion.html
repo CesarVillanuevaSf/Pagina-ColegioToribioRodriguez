@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="publica">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <nav class="module-links" aria-label="Navegación principal">
+        <a th:href="@{/nosotros}">Nosotros</a>
+        <a th:href="@{/servicios}">Servicios</a>
+        <a th:href="@{/contacto}">Contacto</a>
+    </nav>
+    <a class="button button-dark" th:href="@{/panel}">Portal escolar <span aria-hidden="true">↗</span></a>
+</header>
+<footer th:fragment="pie">Colegio Toribio Rodríguez de Mendoza</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nosotros | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main>
+    <section class="banner"><div class="content"><h1>Nosotros</h1></div></section>
+    <section class="content">
+        <h2>Colegio Toribio Rodríguez de Mendoza</h2>
+        <p>El portal reúne los servicios digitales de la comunidad educativa en un solo lugar.</p>
+        <a class="button button-red" th:href="@{/servicios}">Explorar servicios</a>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

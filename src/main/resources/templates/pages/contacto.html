@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main>
+    <section class="banner"><div class="content"><h1>Contacto</h1></div></section>
+    <section class="content">
+        <h2>Secretaría del colegio</h2>
+        <p>Para consultas sobre matrícula, recuperación de acceso o actualización de tus datos, comunícate con la secretaría del colegio.</p>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

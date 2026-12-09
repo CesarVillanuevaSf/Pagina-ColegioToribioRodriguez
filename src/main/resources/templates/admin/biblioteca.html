@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestionar biblioteca | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/admin/dashboard}">Volver a administración</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Gestionar biblioteca</h1></div></section>
+    <section class="content" aria-labelledby="nuevo-libro">
+        <form class="access-card" th:action="@{/admin/biblioteca}" th:object="${libro}" method="post">
+            <h2 id="nuevo-libro">Agregar libro</h2>
+            <ul class="notice notice-error" th:if="${#fields.hasAnyErrors()}" role="alert">
+                <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+            </ul>
+            <label for="titulo">Título</label><input th:field="*{titulo}" maxlength="150" required>
+            <label for="autor">Autor</label><input th:field="*{autor}" maxlength="100" required>
+            <label for="editorial">Editorial</label><input th:field="*{editorial}" maxlength="100" required>
+            <label for="publicacion">Año de publicación</label><input type="number" th:field="*{publicacion}" min="1" max="9999" required>
+            <label for="referencia">Referencia del archivo</label><input th:field="*{referencia}" maxlength="255" required>
+            <button class="button button-red" type="submit">Guardar libro</button>
+        </form>
+    </section>
+    <section class="content" aria-labelledby="catalogo">
+        <h2 id="catalogo">Catálogo</h2>
+        <p class="notice" th:if="${libros.isEmpty()}">Todavía no hay libros registrados.</p>
+        <div class="table-wrap" th:unless="${libros.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Título</th><th scope="col">Autor</th><th scope="col">Editorial</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+                <tbody>
+                    <tr th:each="item : ${libros}">
+                        <td th:text="${item.titulo}"></td><td th:text="${item.autor}"></td>
+                        <td th:text="${item.editorial}"></td><td th:text="${item.estado}"></td>
+                        <td><form th:if="${item.estado == 'activo'}" th:action="@{/admin/biblioteca/{id}/archivar(id=${item.id})}" method="post">
+                            <button class="button button-dark" type="submit">Archivar</button>
+                        </form></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

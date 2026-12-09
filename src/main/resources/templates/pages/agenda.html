@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda escolar | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/panel}">Volver al panel</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Agenda escolar</h1><p>Horarios de Lima</p></div></section>
+    <section class="content" aria-label="Próximas actividades">
+        <p class="notice" th:if="${actividades.isEmpty()}">No hay actividades programadas.</p>
+        <div class="cards">
+            <article class="card" th:each="actividad : ${actividades}">
+                <h2 th:text="${actividad.titulo}"></h2>
+                <p>Inicio <time th:datetime="${actividad.inicio}" th:text="${#temporals.format(actividad.inicio, 'dd/MM/yyyy HH:mm')}"></time></p>
+                <p>Fin <time th:datetime="${actividad.fin}" th:text="${#temporals.format(actividad.fin, 'dd/MM/yyyy HH:mm')}"></time></p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

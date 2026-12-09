@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi perfil | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/panel}">Volver al panel</a>
+</header>
+<main class="access-page">
+    <section class="access-card">
+        <h1>Mi perfil</h1>
+        <p th:text="${correo}"></p>
+        <p class="notice" th:if="${param.guardado}" role="status">Cambios guardados.</p>
+        <form th:action="@{/perfil}" th:object="${perfil}" method="post">
+            <label for="nombre">Nombre visible</label>
+            <input id="nombre" th:field="*{nombre}" maxlength="100" required>
+            <p class="notice notice-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            <button class="button button-red" type="submit">Guardar cambios</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

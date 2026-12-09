@@ -1,16 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel del Colegio</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel escolar | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
 </head>
 <body>
-    <h1>Bienvenido al panel del colegio</h1>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
     <form th:action="@{/logout}" method="post">
-        <p>Sesion iniciada como <strong th:text="${correoUsuario}"></p>
-        <button type="submit"> Cerrar Sesión</button>
+        <button class="button button-dark" type="submit">Cerrar sesión</button>
     </form>
-    
+</header>
+<main>
+    <section class="banner">
+        <div class="content">
+            <p class="eyebrow">Portal escolar</p>
+            <h1>Tu panel</h1>
+            <p>Sesión iniciada como <strong th:text="${correoUsuario}"></strong></p>
+        </div>
+    </section>
+    <section class="content" aria-labelledby="modulos">
+        <h2 id="modulos">Módulos disponibles</h2>
+        <div class="cards">
+            <a class="card" th:href="@{/perfil}"><h3>Mi perfil</h3><p>Consulta tu cuenta y actualiza tu nombre visible.</p><span aria-hidden="true">→</span></a>
+            <a class="card" th:href="@{/agenda}"><h3>Agenda escolar</h3><p>Consulta las próximas actividades del colegio.</p><span aria-hidden="true">→</span></a>
+            <a class="card" th:if="${esAdministrador}" th:href="@{/admin/dashboard}"><h3>Administración</h3><p>Consulta los indicadores del colegio.</p><span aria-hidden="true">→</span></a>
+            <a class="card" th:href="@{/biblioteca}"><h3>Biblioteca digital</h3><p>Consulta los títulos, autores y categorías del catálogo.</p><span aria-hidden="true">→</span></a>
+            <a class="card" th:if="${puedeConsultarAsistencia}" th:href="@{/asistencia}"><h3>Asistencia</h3><p>Consulta los registros de tus cursos o de todo el colegio si eres administrador.</p><span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

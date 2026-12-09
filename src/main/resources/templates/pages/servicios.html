@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Servicios escolares | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main>
+    <section class="banner"><div class="content"><h1>Servicios escolares</h1></div></section>
+    <section class="content">
+        <div class="cards">
+            <a class="card" th:href="@{/biblioteca}"><h2>Biblioteca digital</h2><p>Consulta el catálogo por título, autor y categoría.</p></a>
+            <a class="card" th:href="@{/agenda}"><h2>Agenda escolar</h2><p>Revisa las próximas actividades.</p></a>
+            <a class="card" th:href="@{/asistencia}"><h2>Asistencia</h2><p>Consulta y registra la asistencia si tu cuenta tiene permiso.</p></a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

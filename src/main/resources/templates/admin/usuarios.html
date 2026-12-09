@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuentas | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/admin/dashboard}">Volver a administración</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Cuentas escolares</h1></div></section>
+    <section class="content" aria-label="Cuentas registradas">
+        <p class="notice" th:if="${cuentas.isEmpty()}">No hay cuentas registradas.</p>
+        <div class="table-wrap" th:unless="${cuentas.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th></tr></thead>
+                <tbody>
+                    <tr th:each="cuenta : ${cuentas}">
+                        <td th:text="${cuenta.nombre}"></td>
+                        <td th:text="${cuenta.correo}"></td>
+                        <td th:text="${cuenta.rol ?: 'Sin asignar'}"></td>
+                        <td th:text="${cuenta.activa ? 'Activa' : 'Inactiva'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

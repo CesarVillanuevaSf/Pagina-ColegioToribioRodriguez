@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestionar agenda | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/admin/dashboard}">Volver a administración</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Gestionar agenda</h1><p>Horarios de Lima</p></div></section>
+    <section class="content" aria-labelledby="programar">
+        <form class="access-card" th:action="@{/admin/agenda}" th:object="${formulario}" method="post">
+            <h2 id="programar">Programar actividad</h2>
+            <ul class="notice notice-error" th:if="${#fields.hasAnyErrors()}" role="alert">
+                <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+            </ul>
+            <label for="titulo">Nombre de la actividad</label>
+            <input id="titulo" th:field="*{titulo}" maxlength="120" required>
+            <label for="inicio">Inicio</label>
+            <input id="inicio" type="datetime-local" th:field="*{inicio}" required>
+            <label for="fin">Fin</label>
+            <input id="fin" type="datetime-local" th:field="*{fin}" required>
+            <button class="button button-red" type="submit">Guardar actividad</button>
+        </form>
+    </section>
+    <section class="content" aria-labelledby="actividades">
+        <h2 id="actividades">Actividades</h2>
+        <p class="notice" th:if="${actividades.isEmpty()}">Todavía no hay actividades.</p>
+        <div class="table-wrap" th:unless="${actividades.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Actividad</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+                <tbody>
+                    <tr th:each="actividad : ${actividades}">
+                        <td th:text="${actividad.titulo}"></td>
+                        <td th:text="${#temporals.format(actividad.inicio, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${#temporals.format(actividad.fin, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${actividad.estado}"></td>
+                        <td><form th:if="${actividad.estado == 'PROGRAMADA'}" th:action="@{/admin/agenda/{id}/cancelar(id=${actividad.id})}" method="post">
+                            <button class="button button-dark" type="submit">Cancelar</button>
+                        </form></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

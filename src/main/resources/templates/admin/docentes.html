@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equipo docente | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/admin/dashboard}">Volver a administración</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Equipo docente</h1></div></section>
+    <section class="content" aria-label="Directorio de docentes">
+        <p class="notice" th:if="${docentes.isEmpty()}">Aún no hay docentes registrados.</p>
+        <div class="cards">
+            <article class="card" th:each="docente : ${docentes}">
+                <h2 th:text="|${docente.nombres} ${docente.apellidos}|"></h2>
+                <p th:text="${docente.especialidad}"></p>
+                <p th:text="${docente.correo}"></p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>
