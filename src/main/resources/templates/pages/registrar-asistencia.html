@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar asistencia | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/asistencia}">Volver a asistencia</a>
+</header>
+<main class="access-page">
+    <section class="access-card">
+        <h1>Registrar asistencia</h1>
+        <p class="notice" th:if="${asignaciones.isEmpty()}">Tu cuenta no tiene cursos asignados.</p>
+        <form th:unless="${asignaciones.isEmpty()}" th:action="@{/asistencia/registrar}" method="post">
+            <label for="asignacion">Curso y aula</label>
+            <select id="asignacion" name="asignacion" required>
+                <option value="">Elige una asignación</option>
+                <option th:each="opcion : ${asignaciones}" th:value="${opcion.id}"
+                        th:text="|${opcion.curso} · ${opcion.grado} ${opcion.seccion}|"></option>
+            </select>
+            <label for="estado">Estado del registro</label>
+            <select id="estado" name="estado" required>
+                <option value="">Elige un estado</option>
+                <option value="PRESENTE">Presente</option>
+                <option value="AUSENTE">Ausente</option>
+                <option value="TARDE">Tarde</option>
+            </select>
+            <button class="button button-red" type="submit">Guardar registro</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

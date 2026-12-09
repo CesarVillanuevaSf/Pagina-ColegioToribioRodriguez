@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Colegio Toribio Rodríguez de Mendoza</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <p class="eyebrow">Comunidad educativa</p>
+            <h1>Toribio Rodríguez<br>de Mendoza<span>.</span></h1>
+            <p>Portal institucional del colegio. Consulta el catálogo de la biblioteca y accede a las herramientas de gestión escolar con tu cuenta.</p>
+            <a class="button button-yellow" th:href="@{/panel}">Entrar al portal <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+    <section class="content" aria-labelledby="accesos">
+        <h2 id="accesos">Servicios escolares</h2>
+        <div class="cards">
+            <a class="card" th:href="@{/biblioteca}"><h3>Biblioteca digital</h3><p>Explora el catálogo de libros del colegio.</p><span aria-hidden="true">→</span></a>
+            <a class="card" th:href="@{/panel}"><h3>Gestión escolar</h3><p>Entra al panel para ver los módulos disponibles para tu cuenta.</p><span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca digital | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <a th:href="@{/panel}">Volver al panel</a>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Biblioteca digital</h1><p>Catálogo de libros del colegio.</p></div></section>
+    <section class="content" aria-label="Catálogo">
+        <p class="notice" th:if="${libros.isEmpty()}">Todavía no hay libros activos en el catálogo.</p>
+        <div class="cards">
+            <article class="card" th:each="libro : ${libros}">
+                <p class="eyebrow" th:if="${libro.categoria != null}" th:text="${libro.categoria}"></p>
+                <h2 th:text="${libro.titulo}"></h2>
+                <p th:text="${libro.autor}"></p>
+                <p th:text="${libro.editorial}"></p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

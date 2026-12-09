@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración escolar | Colegio Toribio</title>
+    <link rel="stylesheet" th:href="@{/css/colegio.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/}"><span class="mark" aria-hidden="true">TR</span> Colegio Toribio</a>
+    <form th:action="@{/logout}" method="post">
+        <button class="button button-dark" type="submit">Cerrar sesión</button>
+    </form>
+</header>
+<main>
+    <section class="banner"><div class="content"><h1>Administración escolar</h1></div></section>
+    <section class="content" aria-labelledby="resumen">
+        <h2 id="resumen">Resumen del colegio</h2>
+        <dl class="cards">
+            <div class="card"><dt>Alumnos</dt><dd class="metric" th:text="${indicadores.alumnos}"></dd></div>
+            <div class="card"><dt>Docentes</dt><dd class="metric" th:text="${indicadores.docentes}"></dd></div>
+            <div class="card"><dt>Libros activos</dt><dd class="metric" th:text="${indicadores.libros}"></dd></div>
+            <div class="card"><dt>Registros de asistencia</dt><dd class="metric" th:text="${indicadores.asistencias}"></dd></div>
+        </dl>
+        <nav class="module-links" aria-label="Módulos del colegio">
+            <a class="button button-dark" th:href="@{/admin/docentes}">Docentes</a>
+            <a class="button button-dark" th:href="@{/admin/biblioteca}">Gestionar biblioteca</a>
+            <a class="button button-dark" th:href="@{/admin/usuarios}">Cuentas escolares</a>
+            <a class="button button-dark" th:href="@{/biblioteca}">Biblioteca digital</a>
+            <a class="button button-dark" th:href="@{/admin/agenda}">Gestionar agenda</a>
+            <a class="button button-red" th:href="@{/asistencia}">Asistencia</a>
+        </nav>
+    </section>
+</main>
+</body>
+</html>

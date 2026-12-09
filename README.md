@@ -20,3 +20,15 @@ unset DB_PASSWORD
 Si lo ejecutas desde un IDE, define las mismas variables en la configuración
 local de ejecución de Spring Boot. En un servidor, configura la contraseña
 como secreto en la plataforma de despliegue.
+
+## Agenda escolar
+
+Ejecuta `agenda_escolar.sql` en MySQL Workbench una vez. Crea la tabla
+de actividades en la base existente. Accede a `/admin/agenda` con una
+cuenta con rol `ADMIN` para programar o cancelar actividades. Los usuarios
+con sesión pueden ver las actividades vigentes en `/agenda`.
+
+Mientras Spring Boot esté en ejecución, el scheduler revisa cada minuto
+las actividades programadas y finaliza las que ya terminaron. La agenda
+usa la hora de Lima. Para desactivar el scheduler en un ambiente de prueba,
+configura `colegio.agenda.scheduler.enabled=false`.

@@ -1,6 +1,5 @@
 
-DROP DATABASE IF NOT EXISTS ColegioToribio;
-CREATE DATABASE ColegioToribio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS ColegioToribio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 use ColegioToribio;
 
 CREATE TABLE Roles (
@@ -23,7 +22,7 @@ CREATE TABLE libro_digital (
     editorial VARCHAR(100) NOT NULL,
     año_publicacion SMALLINT NOT NULL,
     ruta_archivo VARCHAR(255) NOT NULL,
-    estado VARCHAR(10) NOT NULL DEFAULT 'activo'
+    estado VARCHAR(10) NOT NULL DEFAULT 'activo',
     fecha_resgistro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 )ENGINE=InnoDB;
 
@@ -32,7 +31,9 @@ CREATE TABLE usuario (
     nombre_usuario VARCHAR(100) NOT NULL,
     correo_electronico VARCHAR(100) NOT NULL UNIQUE,
     contraseña VARCHAR(255) NOT NULL,
-    estado TINYINT NOT NULL DEFAULT 1
+    estado TINYINT NOT NULL DEFAULT 1,
+    rol_id INT NULL,
+    CONSTRAINT fk_usuario_rol FOREIGN KEY (rol_id) REFERENCES Roles(id)
 )ENGINE=InnoDB;
 
 CREATE TABLE consulta_libro (
@@ -88,13 +89,15 @@ CREATE TABLE curso (
     nombre_curso VARCHAR(100) NOT NULL UNIQUE
 )ENGINE=InnoDB;
 
-CREATE TABLE registro_asistencia (
+CREATE TABLE docente (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    asignacion_id INT,
-    CONSTRAINT fk_registro_asignacion FOREIGN KEY (asignacion_id) REFERENCES asignacion(id) ON DELETE SET NULL,
-    fecha DATE NOT NULL,
-    hora_registro TIME NOT NULL,
-    estado_asistencia ENUM('presente', 'ausente', 'tarde') NOT NULL
+    usuario_id INT,
+    CONSTRAINT fk_docente_usuario FOREIGN KEY (usuario_id)REFERENCES usuario(id) ON DELETE SET NULL,
+    nombres VARCHAR(60) NOT NULL,
+    apellidos VARCHAR(60) NOT NULL,
+    dni CHAR(8) NOT NULL UNIQUE,
+    especialidad VARCHAR(100) NOT NULL,
+    correo_electronico VARCHAR(100) NOT NULL UNIQUE
 )ENGINE=InnoDB;
 
 CREATE TABLE asignacion (
@@ -107,15 +110,13 @@ CREATE TABLE asignacion (
     CONSTRAINT fk_asignacion_aula FOREIGN KEY (aula_id) REFERENCES aula(id) ON DELETE SET NULL
 )ENGINE=InnoDB;
 
-CREATE TABLE docente (
+CREATE TABLE registro_asistencia (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT,
-    CONSTRAINT fk_docente_usuario FOREIGN KEY (usuario_id)REFERENCES usuario(id) ON DELETE SET NULL,
-    nombres VARCHAR(60) NOT NULL,
-    apellidos VARCHAR(60) NOT NULL,
-    dni CHAR(8) NOT NULL UNIQUE,
-    especialidad VARCHAR(100) NOT NULL,
-    correo_electronico VARCHAR(100) NOT NULL UNIQUE
+    asignacion_id INT,
+    CONSTRAINT fk_registro_asignacion FOREIGN KEY (asignacion_id) REFERENCES asignacion(id) ON DELETE SET NULL,
+    fecha DATE NOT NULL,
+    hora_registro TIME NOT NULL,
+    estado_asistencia ENUM('presente', 'ausente', 'tarde') NOT NULL
 )ENGINE=InnoDB;
 
 CREATE TABLE detalle_asistencia (

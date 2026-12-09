@@ -16,14 +16,17 @@ import com.utp.Proyecto_ColegioToribio.repository.UsuarioRepository;
 public class SecurityConfig {
     
     @Bean 
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, LoginSuccessHandler successHandler) throws Exception {
         http 
         .authorizeHttpRequests(reglas -> reglas
-            .requestMatchers("/").permitAll() 
+            .requestMatchers("/", "/nosotros", "/servicios", "/contacto", "/error", "/css/**").permitAll()
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/asistencia", "/asistencia/**").hasAnyRole("ADMIN", "DOCENTE")
             .anyRequest().authenticated() 
         )
         .formLogin(login -> login
             .loginPage("/login") 
+            .successHandler(successHandler)
             .permitAll() 
         );
         return http.build();
@@ -34,7 +37,7 @@ public UserDetailsService userDetailsService(UsuarioRepository usuarios) {
             .map(usuario -> User.withUsername(usuario.getCorreoElectronico())
                     .password(usuario.getHashContrasena())
                     .disabled(!usuario.isActivo())
-                    .roles("USUARIO")
+                    .roles(usuario.getRol() == null ? "USUARIO" : usuario.getRol().getNombre())
                     .build())
             .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 }
