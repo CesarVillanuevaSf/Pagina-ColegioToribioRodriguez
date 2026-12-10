@@ -2,27 +2,22 @@
 
 Aplicación Spring Boot con Thymeleaf, Tailwind CSS, MySQL y almacenamiento privado de documentos PDF.
 
-## Demo lista para probar
+## Demostración con datos ficticios
 
 La demo incluye cuentas por rol, fichas, asistencia, actividades y libros PDF de muestra. Consulta la [guía de arranque y prueba](GUIA-DEMO.md) para encenderla con Docker Compose o con el MySQL local de Windows. El portal de demostración abre en http://localhost:8082/login.
 
-## Preparar una instalación de prueba
+## Instalación local con MySQL y Flyway
 
-1. Instala JDK 21, Node.js 22 y MySQL 8.4 o la versión usada por tu infraestructura. Crea una base vacía con codificación `utf8mb4` o restaura una copia de un esquema existente. Antes de migrar datos del colegio, verifica que puedas restaurar ese respaldo.
+1. Instala JDK 21 y MySQL. En Workbench, crea una base vacía llamada `ColegioToribio` con codificación `utf8mb4`. Si ya tienes datos, verifica que puedas restaurar un respaldo de la base antes de aplicar las migraciones.
 2. Configura `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` en el entorno. Ejemplo de URL para desarrollo local: `jdbc:mysql://localhost:3306/ColegioToribio`. Para un servidor remoto usa TLS con validación de identidad. Mantén las credenciales fuera del repositorio.
-3. Instala y genera el CSS con `npm ci --ignore-scripts` y `npm run build:css`. El repositorio también incluye el CSS generado para ejecutar el JAR sin Node.
-4. Ejecuta `mvnw.cmd verify` en Windows o `sh ./mvnw verify` en Linux y macOS. Las pruebas locales usan H2 por defecto.
-5. Con la cuenta de migraciones, ejecuta:
+3. Ejecuta `mvnw.cmd verify` en Windows o `sh ./mvnw verify` en Linux y macOS. Las pruebas locales usan H2 por defecto.
+4. Aplica las migraciones con las credenciales de MySQL que tengan permiso para preparar el esquema.
 
 ```sh
 java -jar target/demo-0.0.1-SNAPSHOT.jar --spring.profiles.active=migrar
 ```
 
-Flyway aplica las migraciones de `src/main/resources/db/migration` y registra su versión. La primera admite un esquema existente que conserve los nombres del proyecto, incluida la tabla `Roles`, y la segunda añade el soporte de asistencia, lectura, auditoría y sesiones. Conserva las cabeceras históricas y las referencias anteriores de libros. Usa los SQL antiguos únicamente como referencia o para reproducir el esquema anterior. No ejecutes sus sentencias de creación encima de una instalación ya migrada.
-
-### Instalación manual de la base de pruebas
-
-Si vas a usar MySQL Workbench, ejecuta `ColegioToribioPruebas.sql` en una base vacía. Configura `DB_URL` como `jdbc:mysql://localhost:3306/ColegioToribioPruebas` y pasa al aprovisionamiento. Este archivo crea el esquema directamente: si eliges esta vía, omite el perfil `migrar` para esa base.
+Flyway aplica las migraciones de `src/main/resources/db/migration` y registra su versión. La primera admite un esquema existente que conserve los nombres del proyecto, incluida la tabla `Roles`, y la segunda añade el soporte de asistencia, lectura, auditoría y sesiones. Conserva las cabeceras históricas y las referencias anteriores de libros. Los [scripts SQL históricos](docs/sql-historico/) documentan instalaciones anteriores. Para la instalación local, usa las migraciones de Flyway sobre la base indicada en `DB_URL`.
 
 ### Cuentas y matrículas
 
@@ -39,6 +34,10 @@ Introduce correo, nombre y una contraseña de al menos 12 caracteres y hasta 72 
 ```sh
 java -jar target/demo-0.0.1-SNAPSHOT.jar
 ```
+
+Desde VS Code, también puedes ejecutar la clase `Application.java` con una configuración Java que reciba las mismas variables de entorno.
+
+El repositorio incluye el CSS compilado. Para regenerarlo tras editar la entrada de Tailwind, usa Node.js 22 y ejecuta `npm ci --ignore-scripts` seguido de `npm run build:css`.
 
 El portal local abre en `http://localhost:8080`. Para producción inicia el JAR con `--spring.profiles.active=prod` detrás del proxy HTTPS. El perfil de producción valida el esquema y espera que las migraciones se hayan aplicado por separado. El proxy debe eliminar las cabeceras de reenvío entrantes y establecer las suyas, y el puerto de la aplicación debe quedar en la red privada.
 

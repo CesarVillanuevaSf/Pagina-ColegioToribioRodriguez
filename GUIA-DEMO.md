@@ -76,7 +76,7 @@ powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\iniciar-demo.ps1 -Us
 
 5. Abre [http://localhost:8082/login](http://localhost:8082/login). Usa `Ctrl+C` para detener la aplicación. Si cierras la terminal, vuelve a configurar las variables al retomarla.
 
-La primera carga del perfil `demo` acepta únicamente `colegio_demo` con el esquema migrado y sin datos escolares. Usa las migraciones de Flyway para esta demo. Los SQL históricos y el script de instalación manual `ColegioToribioPruebas.sql` corresponden a otras bases.
+La primera carga del perfil `demo` acepta únicamente `colegio_demo` con el esquema migrado y sin datos escolares. Compose y el arranque manual de la demo usan las mismas migraciones de Flyway. Para instalar el portal con tu propia base `ColegioToribio`, sigue la [instalación local](README.md#instalación-local-con-mysql-y-flyway).
 
 ## Cuentas y qué probar
 
