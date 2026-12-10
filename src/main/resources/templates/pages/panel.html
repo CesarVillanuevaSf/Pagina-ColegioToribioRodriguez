@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi panel | Colegio Toribio</title>
 <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}"><link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}"><script defer th:src="@{/js/colegio.js}"></script></head>
 <body class="antialiased"><header th:replace="~{fragments/navegacion :: interna}"></header>
@@ -9,7 +9,10 @@
 <div class="cards">
 <a class="card service-card" th:href="@{/perfil}"><span class="service-icon">◉</span><div><h3>Mi perfil</h3><p>Consulta tus datos y actualiza tu nombre de usuario.</p></div><span class="card-arrow">↗</span></a>
 <a class="card service-card" th:href="@{/agenda}"><span class="service-icon">▣</span><div><h3>Agenda escolar</h3><p>Revisa las próximas actividades de tu colegio.</p></div><span class="card-arrow">↗</span></a>
-<a class="card service-card" th:href="@{/biblioteca}"><span class="service-icon">▤</span><div><h3>Biblioteca digital</h3><p>Explora libros y autores del catálogo escolar.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" sec:authorize="hasAnyRole('DOCENTE','ALUMNO','BIBLIOTECA','ADMIN')" th:href="@{/biblioteca}"><span class="service-icon">▤</span><div><h3>Biblioteca digital</h3><p>Busca títulos y lee libros en línea.</p></div><span class="card-arrow">↗</span></a>
+<a class="card service-card" sec:authorize="hasRole('DOCENTE')" th:href="@{/alumnos}"><div><h3>Fichas de alumnos</h3><p>Consulta los alumnos de tus aulas.</p></div></a>
+<a class="card service-card" sec:authorize="hasRole('DIRECTOR')" th:href="@{/reportes/asistencia}"><div><h3>Reporte de asistencia</h3><p>Revisa los resultados por aula y curso.</p></div></a>
+<a class="card service-card" sec:authorize="hasAnyRole('DIRECTOR','BIBLIOTECA')" th:href="@{/reportes/biblioteca}"><div><h3>Uso de biblioteca</h3><p>Consulta las lecturas registradas.</p></div></a>
 <a class="card service-card" th:if="${puedeConsultarAsistencia}" th:href="@{/asistencia}"><span class="service-icon">✓</span><div><h3>Asistencia</h3><p>Consulta los registros disponibles según tu rol.</p></div><span class="card-arrow">↗</span></a>
 <a class="card service-card" th:if="${esAdministrador or esDirector}" th:href="@{/admin/dashboard}"><span class="service-icon">▥</span><div><h3>Panel de indicadores</h3><p>Revisa un resumen de la actividad académica.</p></div><span class="card-arrow">↗</span></a>
 <a class="card service-card" th:if="${esBibliotecario}" th:href="@{/admin/biblioteca}"><span class="service-icon">⌑</span><div><h3>Gestionar biblioteca</h3><p>Administra los títulos del catálogo digital.</p></div><span class="card-arrow">↗</span></a>

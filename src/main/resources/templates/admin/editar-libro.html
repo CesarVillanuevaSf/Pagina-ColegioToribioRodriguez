@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Datos del libro')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Datos del libro</h1></div></section>
+<section class="content modulo">
+
+<a th:href="@{/admin/biblioteca}">Volver a gestión del catálogo</a>
+<div th:replace="~{fragments/modulo :: mensajes}"></div>
+<form class="access-card formulario-modulo" method="post" enctype="multipart/form-data"
+      th:action="${id == null} ? @{/admin/biblioteca/nuevo} : @{/admin/biblioteca/{id}/editar(id=${id})}">
+  <label>Título <input name="titulo" required maxlength="150" th:value="${datos.titulo}"></label>
+  <label>Autor <input name="autor" required maxlength="100" th:value="${datos.autor}"></label>
+  <label>Editorial <input name="editorial" required maxlength="100" th:value="${datos.editorial}"></label>
+  <label>Año de publicación <input name="anio" type="number" min="1" required th:value="${datos.anio}"></label>
+  <label>Categoría <select name="categoria" required><option value="">Selecciona</option>
+    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${datos.categoria == c.id}"></option>
+  </select></label>
+  <label>Archivo PDF <input name="pdf" type="file" accept="application/pdf,.pdf" th:required="${id == null}"></label>
+  <p>Máximo 15 MB. Al editar, deja el campo vacío para conservar el PDF anterior.</p>
+  <button class="button button-red">Guardar libro</button>
+</form>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

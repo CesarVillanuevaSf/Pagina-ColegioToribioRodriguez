@@ -1,5 +1,6 @@
 package com.utp.Proyecto_ColegioToribio.controller;
 
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,8 +11,15 @@ import org.springframework.ui.Model;
 @Controller 
 public class PerfilController {
     
+    private final Environment entorno;
+
+    public PerfilController(Environment entorno) {
+        this.entorno = entorno;
+    }
+
     @GetMapping("/login")
-    public String mostrarLogin() {
+    public String mostrarLogin(Model modelo) {
+        modelo.addAttribute("demo", entorno.matchesProfiles("demo & !prod"));
         return "pages/login";
     }
     @GetMapping("/panel")
@@ -22,7 +30,8 @@ public class PerfilController {
         model.addAttribute("esBibliotecario", solicitud.isUserInRole("BIBLIOTECA"));
         model.addAttribute("esDirector", solicitud.isUserInRole("DIRECTOR"));
         model.addAttribute("puedeConsultarAsistencia", administrador
-                || solicitud.isUserInRole("DOCENTE") || solicitud.isUserInRole("DIRECTOR"));
+                || solicitud.isUserInRole("DOCENTE") || solicitud.isUserInRole("DIRECTOR")
+                || solicitud.isUserInRole("ALUMNO"));
         return "pages/panel";
     }
     

@@ -1,0 +1,20 @@
+
+.modulo { display:grid; gap:1.25rem; }
+.modulo h2 { margin-block-start:.5rem; }
+.modulo > a, .modulo > .button { justify-self:start; }
+.modulo .access-card { max-width:42rem; width:100%; }
+.filtros { display:flex; flex-wrap:wrap; align-items:end; gap:1rem; }
+.filtros label, .formulario-modulo label { display:grid; gap:.4rem; font-weight:650; }
+.modulo input:not([type=checkbox]), .modulo select {
+  width:100%; padding:.65rem .75rem; border:1px solid var(--line);
+  border-radius:.65rem; color:var(--ink); background:#fff;
+}
+.modulo input:focus-visible, .modulo select:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+.totales { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); }
+.totales > div { border:1px solid var(--line); padding:.8rem; border-radius:.75rem; background:#fff; }
+.totales dt { font-weight:700; text-transform:capitalize; }
+.totales dd { margin:.25rem 0 0; }
+.formulario-modulo, .lista-modulo { display:grid; gap:.8rem; }
+.paginacion { display:flex; flex-wrap:wrap; gap:1rem; }
+.modulo table input { min-width:12rem; }
+.modulo tbody th { text-align:start; }

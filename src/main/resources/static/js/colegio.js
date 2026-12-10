@@ -3,6 +3,7 @@
 document.querySelectorAll("[data-nav-toggle]").forEach((button) => {
   const nav = document.getElementById(button.getAttribute("aria-controls"));
   if (!nav) return;
+  button.parentElement.setAttribute("data-menu-activo", "");
   button.addEventListener("click", () => {
     const open = nav.getAttribute("data-open") !== "true";
     nav.setAttribute("data-open", String(open));
@@ -12,6 +13,7 @@ document.querySelectorAll("[data-nav-toggle]").forEach((button) => {
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
     nav.setAttribute("data-open", "false");
     button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Abrir menú");
   }));
 });
 document.querySelectorAll("[data-password-toggle]").forEach((button) => {

@@ -22,6 +22,17 @@
             <p class="notice notice-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
             <button class="button button-red" type="submit">Guardar cambios</button>
         </form>
+        <form class="access-card" method="post" th:action="@{/perfil/clave}">
+            <h2>Cambiar contraseña</h2>
+            <p class="notice notice-error" role="alert" th:if="${errorClave}" th:text="${errorClave}"></p>
+            <label for="actual">Contraseña actual</label>
+            <input id="actual" name="actual" type="password" autocomplete="current-password" required>
+            <label for="nueva">Nueva contraseña</label>
+            <input id="nueva" name="nueva" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <label for="confirmar">Repite la nueva contraseña</label>
+            <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <button class="button button-dark" type="submit">Cambiar contraseña</button>
+        </form>
     </section>
 </main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>

@@ -26,9 +26,10 @@
     <button class="nav-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-interna"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="nav-interna" aria-label="Módulos del colegio">
       <a th:href="@{/panel}">Panel</a>
-      <a th:href="@{/biblioteca}">Biblioteca</a>
+      <a sec:authorize="hasAnyRole('DOCENTE','ALUMNO','BIBLIOTECA','ADMIN')" th:href="@{/biblioteca}">Biblioteca</a>
       <a th:href="@{/agenda}">Agenda</a>
-      <a sec:authorize="hasAnyRole('ADMIN','DOCENTE','DIRECTOR')" th:href="@{/asistencia}">Asistencia</a>
+      <a sec:authorize="hasAnyRole('ADMIN','DOCENTE','DIRECTOR','ALUMNO')" th:href="@{/asistencia}">Asistencia</a>
+      <a sec:authorize="hasRole('DOCENTE')" th:href="@{/alumnos}">Alumnos</a>
       <a sec:authorize="hasAnyRole('ADMIN','DIRECTOR')" th:href="@{/admin/dashboard}">Administración</a>
       <a sec:authorize="hasRole('BIBLIOTECA')" th:href="@{/admin/biblioteca}">Gestionar libros</a>
       <a th:href="@{/perfil}">Mi perfil</a>

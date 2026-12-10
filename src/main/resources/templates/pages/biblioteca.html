@@ -1,30 +1,32 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-    <title>Biblioteca digital | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-    <script defer th:src="@{/js/colegio.js}"></script>
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Biblioteca digital')}"></head>
 <body class="antialiased">
 <header th:replace="~{fragments/navegacion :: interna}"></header>
-<main>
-    <section class="banner"><div class="content"><h1>Biblioteca digital</h1><p>Catálogo de libros del colegio.</p></div></section>
-    <section class="content" aria-label="Catálogo">
-        <p class="notice" th:if="${libros.isEmpty()}">Todavía no hay libros activos en el catálogo.</p>
-        <div class="cards">
-            <article class="card" th:each="libro : ${libros}">
-                <p class="eyebrow" th:if="${libro.categoria != null}" th:text="${libro.categoria}"></p>
-                <h2 th:text="${libro.titulo}"></h2>
-                <p th:text="${libro.autor}"></p>
-                <p th:text="${libro.editorial}"></p>
-            </article>
-        </div>
-    </section>
-</main>
+<main><section class="banner"><div class="content"><h1>Biblioteca digital</h1></div></section>
+<section class="content modulo">
+
+<form class="filtros" method="get" th:action="@{/biblioteca}">
+  <label>Título <input name="titulo" maxlength="150" th:value="${titulo}"></label>
+  <label>Autor <input name="autor" maxlength="100" th:value="${autor}"></label>
+  <label>Categoría <select name="categoria"><option value="">Todas</option>
+    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${categoria == c.id}"></option>
+  </select></label>
+  <button class="button button-dark">Buscar libros</button>
+</form>
+<p class="notice" th:if="${libros.isEmpty()}">No se encontraron libros para esta búsqueda.</p>
+<div class="cards">
+  <article class="card" th:each="l : ${libros}">
+    <p class="eyebrow" th:text="${l.categoria ?: 'Sin categoría'}"></p>
+    <h2><a th:href="@{/biblioteca/{id}(id=${l.id})}" th:text="${l.titulo}"></a></h2>
+    <p th:text="|${l.autor} · ${l.anio}|"></p>
+  </article>
+</div>
+<nav class="paginacion" aria-label="Páginas del catálogo">
+  <a th:if="${pagina > 0}" th:href="@{/biblioteca(titulo=${titulo},autor=${autor},categoria=${categoria},pagina=${pagina-1})}">Anterior</a>
+  <a th:if="${siguiente}" th:href="@{/biblioteca(titulo=${titulo},autor=${autor},categoria=${categoria},pagina=${pagina+1})}">Siguiente</a>
+</nav>
+</section></main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>
 </html>

@@ -1,38 +1,47 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-    <title>Registrar asistencia | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-    <script defer th:src="@{/js/colegio.js}"></script>
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Registrar o corregir asistencia')}"></head>
 <body class="antialiased">
 <header th:replace="~{fragments/navegacion :: interna}"></header>
-<main class="access-page">
-    <section class="access-card">
-        <h1>Registrar asistencia</h1>
-        <p class="notice" th:if="${asignaciones.isEmpty()}">Tu cuenta no tiene cursos asignados.</p>
-        <form th:unless="${asignaciones.isEmpty()}" th:action="@{/asistencia/registrar}" method="post">
-            <label for="asignacion">Curso y aula</label>
-            <select id="asignacion" name="asignacion" required>
-                <option value="">Elige una asignación</option>
-                <option th:each="opcion : ${asignaciones}" th:value="${opcion.id}"
-                        th:text="|${opcion.curso} · ${opcion.grado} ${opcion.seccion}|"></option>
-            </select>
-            <label for="estado">Estado del registro</label>
-            <select id="estado" name="estado" required>
-                <option value="">Elige un estado</option>
-                <option value="PRESENTE">Presente</option>
-                <option value="AUSENTE">Ausente</option>
-                <option value="TARDE">Tarde</option>
-            </select>
-            <button class="button button-red" type="submit">Guardar registro</button>
-        </form>
-    </section>
-</main>
+<main><section class="banner"><div class="content"><h1>Registrar o corregir asistencia</h1></div></section>
+<section class="content modulo">
+
+<a th:href="@{/asistencia}">Volver al historial</a>
+<div th:replace="~{fragments/modulo :: mensajes}"></div>
+<p class="notice" th:if="${asignaciones.isEmpty()}">Tu cuenta no tiene cursos asignados.</p>
+<form class="filtros" method="get" th:action="@{/asistencia/registrar}" th:unless="${asignaciones.isEmpty()}">
+  <label>Asignación <select name="asignacion" required><option value="">Selecciona</option>
+    <option th:each="a : ${asignaciones}" th:value="${a.id}" th:selected="${a.id == asignacion}" th:text="|${a.curso} · ${a.nivel} ${a.grado}° ${a.seccion} (${a.anio})|"></option>
+  </select></label>
+  <label>Fecha <input type="date" name="fecha" required th:value="${fecha}" th:max="${hoy}"></label>
+  <button class="button button-dark">Cargar alumnos</button>
+</form>
+<div th:if="${plan != null}">
+  <p class="notice" th:if="${plan.aviso}" th:text="${plan.aviso}"></p>
+  <p class="notice" th:if="${plan.filas.isEmpty() and plan.aviso == null}">El aula todavía no tiene alumnos.</p>
+  <p class="notice" th:if="${plan.existe and plan.editable}">Ya existe una jornada. Puedes corregir sus estados y observaciones.</p>
+  <form method="post" th:action="@{/asistencia/registrar}" th:unless="${plan.filas.isEmpty()}">
+    <input type="hidden" name="asignacion" th:value="${asignacion}">
+    <input type="hidden" name="fecha" th:value="${fecha}">
+    <input type="hidden" name="editar" th:value="${plan.existe}">
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Alumno</th><th scope="col">Estado</th><th scope="col">Observación</th></tr></thead>
+      <tbody><tr th:each="fila : ${plan.filas}" th:with="c=${cambios == null ? null : cambios[fila.alumno]}">
+        <th scope="row"><input type="hidden" name="alumno" th:value="${fila.alumno}">
+          <span th:text="${fila.nombre}"></span> <small th:text="${fila.codigo}"></small></th>
+        <td><select name="estado" th:attr="aria-label=|Estado de ${fila.nombre}|" th:disabled="${!plan.editable}">
+          <option th:each="estado : ${ {'presente','tarde','ausente','justificado'} }"
+              th:value="${estado}" th:text="${estado}" th:selected="${estado == (c == null ? fila.estado : c.estado)}"></option>
+        </select></td>
+        <td><input name="observacion" maxlength="200" th:attr="aria-label=|Observación de ${fila.nombre}|"
+              th:disabled="${!plan.editable}" th:value="${c == null ? fila.observacion : c.observacion}"></td>
+      </tr></tbody>
+    </table></div>
+    <button class="button button-red" th:if="${plan.editable}" th:text="${plan.existe ? 'Guardar correcciones' : 'Guardar asistencia'}"></button>
+    <a class="button button-outline" th:href="@{/asistencia}">Cancelar</a>
+  </form>
+</div>
+</section></main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>
 </html>

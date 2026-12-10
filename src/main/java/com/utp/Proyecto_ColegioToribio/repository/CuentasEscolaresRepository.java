@@ -26,13 +26,13 @@ public class CuentasEscolaresRepository {
 
     public List<Cuenta> listar() {
         return jdbc.query("""
-                SELECT u.nombre_usuario, u.correo_electronico, u.estado, r.nombre
+                SELECT u.id, u.nombre_usuario, u.correo_electronico, u.estado, r.nombre
                 FROM usuario u LEFT JOIN Roles r ON r.id = u.rol_id
                 ORDER BY u.nombre_usuario, u.id
-                """, (fila, indice) -> new Cuenta(fila.getString(1), fila.getString(2),
-                fila.getInt(3) == 1, fila.getString(4)));
+                """, (fila, indice) -> new Cuenta(fila.getInt(1), fila.getString(2), fila.getString(3),
+                fila.getInt(4) == 1, fila.getString(5)));
     }
 
-    public record Cuenta(String nombre, String correo, boolean activa, String rol) {
+    public record Cuenta(int id, String nombre, String correo, boolean activa, String rol) {
     }
 }

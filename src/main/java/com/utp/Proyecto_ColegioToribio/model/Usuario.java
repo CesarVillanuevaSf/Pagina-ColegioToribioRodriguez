@@ -14,6 +14,12 @@ public class Usuario {
     @Id 
     private Integer id;
 
+    @Column(name = "sesion_version")
+    private int sesionVersion;
+
+    public int getId() { return id; }
+    public int getSesionVersion() { return sesionVersion; }
+
     @Column  (name = "correo_electronico")
     private String correoElectronico;
 
@@ -21,7 +27,7 @@ public class Usuario {
     private String hashContrasena;
 
     @Column (name = "estado")
-    private Integer estado;
+    private Byte estado;
 
     @ManyToOne
     @JoinColumn(name = "rol_id")
@@ -42,6 +48,6 @@ public class Usuario {
     }
 
     public boolean isActivo(){
-        return Integer.valueOf(1).equals(estado);
+        return estado != null && estado == 1;
     }
 }

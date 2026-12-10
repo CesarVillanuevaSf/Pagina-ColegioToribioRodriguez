@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Leer en línea')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Leer en línea</h1></div></section>
+<section class="content modulo">
+
+<a th:href="@{/biblioteca/{id}(id=${libro.id})}">Volver a la ficha del libro</a>
+<h2 th:text="${libro.titulo}"></h2>
+<p class="notice" th:if="${libro.archivo == null}">El PDF de este libro todavía no está disponible.</p>
+<form th:if="${libro.archivo != null}" method="post" target="_blank"
+      th:action="@{/biblioteca/{id}/lectura(id=${libro.id})}">
+  <p>El PDF se abre en el visor del navegador, en otra pestaña.</p>
+  <button class="button button-red">Abrir PDF</button>
+</form>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

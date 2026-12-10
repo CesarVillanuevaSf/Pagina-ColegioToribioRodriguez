@@ -19,5 +19,9 @@
 <a class="card service-card" th:href="@{/admin/usuarios}"><span class="service-icon">◉</span><div><h3>Cuentas escolares</h3><p>Usuarios y roles registrados.</p></div><span class="card-arrow">↗</span></a>
 <a class="card service-card" th:href="@{/admin/agenda}"><span class="service-icon">▣</span><div><h3>Gestionar agenda</h3><p>Actividades institucionales.</p></div><span class="card-arrow">↗</span></a>
 </div></section>
-<section class="content" sec:authorize="hasRole('DIRECTOR')"><p class="notice">Como director, puedes consultar este resumen y los registros de asistencia. Las funciones de edición siguen restringidas al personal autorizado.</p><a class="button button-red" th:href="@{/asistencia}">Consultar asistencia ↗</a></section>
+<section class="content" sec:authorize="hasRole('DIRECTOR')">
+  <h2>Reportes institucionales</h2>
+  <a class="button button-red" th:href="@{/reportes/asistencia}">Reporte de asistencia</a>
+  <a class="button button-dark" th:href="@{/reportes/biblioteca}">Uso de biblioteca</a>
+</section>
 </main><footer th:replace="~{fragments/navegacion :: pie}"></footer></body></html>

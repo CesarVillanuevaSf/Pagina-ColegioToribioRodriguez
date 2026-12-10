@@ -1,0 +1,66 @@
+name: Verificar aplicación
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    env:
+      COLEGIO_TEST_MYSQL_URL: jdbc:mysql://127.0.0.1:33971/colegio_qa
+      COLEGIO_TEST_MYSQL_USER: colegio_ci
+      COLEGIO_TEST_MYSQL_PASSWORD: colegio_ci_datos_ficticios
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: colegio_qa
+          MYSQL_USER: colegio_ci
+          MYSQL_PASSWORD: colegio_ci_datos_ficticios
+        ports:
+          - 127.0.0.1:33971:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:css
+      - run: node --check src/main/resources/static/js/colegio.js
+      - run: sh ./mvnw --batch-mode verify
+        env:
+          COLEGIO_TEST_MYSQL_URL: ''
+      - name: Migrar esquema de CI
+        run: java -jar target/demo-0.0.1-SNAPSHOT.jar --spring.profiles.active=migrar
+        env:
+          DB_URL: ${{ env.COLEGIO_TEST_MYSQL_URL }}
+          DB_USERNAME: ${{ env.COLEGIO_TEST_MYSQL_USER }}
+          DB_PASSWORD: ${{ env.COLEGIO_TEST_MYSQL_PASSWORD }}
+      - run: sh ./mvnw --batch-mode test
+
+      - name: Verificar la demo con datos ficticios
+        run: |
+          docker compose -f compose.demo.yml up --build -d
+          node scripts/verificar-demo.mjs
+
+      - name: Mostrar logs de la demo si falla
+        if: failure()
+        run: docker compose -f compose.demo.yml logs --no-color
+
+      - name: Detener la demo
+        if: always()
+        run: docker compose -f compose.demo.yml down

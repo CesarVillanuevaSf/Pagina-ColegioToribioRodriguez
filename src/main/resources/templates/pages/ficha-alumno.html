@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Ficha del alumno')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Ficha del alumno</h1></div></section>
+<section class="content modulo">
+
+<a th:href="@{/alumnos}">Volver a la búsqueda</a>
+<h2 th:text="|${ficha.alumno.nombres} ${ficha.alumno.apellidos}|"></h2>
+<dl class="totales">
+  <div><dt>Código</dt><dd th:text="${ficha.alumno.codigo}"></dd></div>
+  <div><dt>Aula</dt><dd th:text="|${ficha.nivel} ${ficha.grado}° ${ficha.seccion}|"></dd></div>
+  <div><dt>DNI</dt><dd th:text="${ficha.dni ?: 'No registrado'}"></dd></div>
+  <div><dt>Nacimiento</dt><dd th:text="${ficha.nacimiento ?: 'No registrado'}"></dd></div>
+  <div><dt>Dirección</dt><dd th:text="${ficha.direccion ?: 'No registrado'}"></dd></div>
+  <div><dt>Apoderado</dt><dd th:text="${ficha.apoderado ?: 'No registrado'}"></dd></div>
+  <div><dt>Teléfono del apoderado</dt><dd th:text="${ficha.telefono ?: 'No registrado'}"></dd></div>
+</dl>
+<h2>Asistencia en tus asignaciones</h2>
+<p class="notice" th:if="${resumen.isEmpty()}">Sin registros individuales disponibles.</p>
+<dl class="totales"><div th:each="r : ${resumen}"><dt th:text="${r.estado}"></dt><dd th:text="${r.cantidad}"></dd></div></dl>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

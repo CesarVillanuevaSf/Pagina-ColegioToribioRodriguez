@@ -7,7 +7,7 @@
     "watch:css": "tailwindcss -i ./src/main/resources/tailwind/entrada.css -o ./src/main/resources/static/css/tailwind.css --watch"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.10",
-    "tailwindcss": "^4.1.10"
+    "@tailwindcss/cli": "4.1.10",
+    "tailwindcss": "4.1.10"
   }
 }
