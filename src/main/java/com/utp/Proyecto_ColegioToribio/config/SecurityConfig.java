@@ -37,7 +37,8 @@ public class SecurityConfig {
                     .contentSecurityPolicy(csp -> csp.policyDirectives(
                             "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'")))
             .authorizeHttpRequests(reglas -> reglas
-                .requestMatchers("/", "/nosotros", "/servicios", "/contacto",
+                .requestMatchers("/", "/nosotros", "/contacto",
+                        "/invitados", "/noticias", "/noticias/**", "/vacantes",
                         "/error", "/css/**", "/img/**", "/js/**", "/favicon.ico", "/actuator/health").permitAll()
                 .requestMatchers("/actuator/**").denyAll()
                 .requestMatchers("/reportes/asistencia").hasRole("DIRECTOR")

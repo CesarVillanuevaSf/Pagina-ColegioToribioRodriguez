@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Eliminar publicación')}"></head>
+<body class="admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('noticias')}"></aside>
+<main class="admin-main">
+    <section class="content modulo prensa-pagina">
+        <h1>Eliminar publicación</h1>
+        <section class="archive-confirmation" aria-labelledby="publicacion-a-eliminar">
+            <h2 id="publicacion-a-eliminar" th:text="${publicacion.titulo}"></h2>
+            <p>Al confirmar, el texto y sus imágenes se eliminarán del portal.</p>
+            <div class="catalog-actions">
+                <a class="button button-outline" th:href="@{/admin/noticias#recientes}">Cancelar</a>
+                <form th:action="@{/admin/noticias/{id}/eliminar(id=${publicacion.id})}" method="post">
+                    <button class="button archive-confirm" type="submit">Eliminar publicación</button>
+                </form>
+            </div>
+        </section>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

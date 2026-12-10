@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="prensa-grid" th:fragment="tarjetas(items)">
+    <article class="prensa-card" th:each="articulo : ${items}">
+        <div class="publicacion-imagen prensa-portada" th:if="${articulo.portada != null}">
+            <img th:src="@{/noticias/imagen/{id}(id=${articulo.portada})}" alt="" loading="lazy">
+        </div>
+        <div class="prensa-card-body">
+            <time th:datetime="${articulo.fecha}" th:text="${#temporals.format(articulo.fecha, 'dd/MM/yyyy')}"></time>
+            <h2><a th:href="@{/noticias/{id}(id=${articulo.id})}" th:text="${articulo.titulo}"></a></h2>
+            <p th:text="${articulo.resumen()}"></p>
+        </div>
+    </article>
+</div>
+</body>
+</html>

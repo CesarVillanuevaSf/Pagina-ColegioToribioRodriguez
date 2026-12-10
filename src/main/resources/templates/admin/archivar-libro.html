@@ -1,16 +1,21 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/modulo :: head('Archivar libro')}"></head>
-<body class="antialiased">
-<header th:replace="~{fragments/navegacion :: interna}"></header>
-<main><section class="banner"><div class="content"><h1>Archivar libro</h1></div></section>
+<body class="antialiased admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('biblioteca')}"></aside>
+<main class="admin-main"><section class="banner"><div class="content"><h1>Archivar libro</h1></div></section>
 <section class="content modulo">
 
-<p th:text="|¿Quieres archivar «${libro.titulo}»? Dejará de aparecer en el catálogo de lectura.|"></p>
-<form method="post" th:action="@{/admin/biblioteca/{id}/archivar(id=${libro.id})}">
-  <button class="button button-red">Confirmar archivo</button>
-  <a class="button button-outline" th:href="@{/admin/biblioteca}">Cancelar</a>
-</form>
+<section class="archive-confirmation" aria-labelledby="libro-archivar">
+  <h2 id="libro-archivar" th:text="${libro.titulo}"></h2>
+  <p>Al archivar este libro, dejará de aparecer en el catálogo de lectura. Su ficha seguirá visible en la gestión de biblioteca.</p>
+  <div class="catalog-actions">
+    <a class="button button-outline" th:href="@{/admin/biblioteca}">Cancelar</a>
+    <form method="post" th:action="@{/admin/biblioteca/{id}/archivar(id=${libro.id})}">
+      <button class="button archive-confirm" type="submit">Confirmar archivo</button>
+    </form>
+  </div>
+</section>
 </section></main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>

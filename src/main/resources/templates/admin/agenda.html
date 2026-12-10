@@ -1,17 +1,9 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-    <title>Gestionar agenda | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-    <script defer th:src="@{/js/colegio.js}"></script>
-</head>
-<body class="antialiased">
-<header th:replace="~{fragments/navegacion :: interna}"></header>
-<main>
+<head th:replace="~{fragments/modulo :: head('Gestionar agenda')}"></head>
+<body class="antialiased admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('agenda')}"></aside>
+<main class="admin-main">
     <section class="banner"><div class="content"><h1>Gestionar agenda</h1><p>Horarios de Lima</p></div></section>
     <section class="content" aria-labelledby="programar">
         <form class="access-card" th:action="@{/admin/agenda}" th:object="${formulario}" method="post">

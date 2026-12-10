@@ -1,21 +1,31 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/modulo :: head('Gestionar biblioteca')}"></head>
-<body class="antialiased">
-<header th:replace="~{fragments/navegacion :: interna}"></header>
-<main><section class="banner"><div class="content"><h1>Gestionar biblioteca</h1></div></section>
+<body class="antialiased admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('biblioteca')}"></aside>
+<main class="admin-main"><section class="banner"><div class="content"><h1>Gestionar biblioteca</h1></div></section>
 <section class="content modulo">
 
 <div th:replace="~{fragments/modulo :: mensajes}"></div>
-<a class="button button-red" th:href="@{/admin/biblioteca/nuevo}">Agregar libro</a>
+<div class="catalog-toolbar">
+  <h2>Libros del catálogo</h2>
+  <a class="button button-red" th:href="@{/admin/biblioteca/nuevo}">Agregar libro</a>
+</div>
 <p class="notice" th:if="${libros.isEmpty()}">Todavía no hay libros registrados.</p>
 <div class="table-wrap" th:unless="${libros.isEmpty()}"><table>
   <thead><tr><th scope="col">Título</th><th scope="col">Autor</th><th scope="col">Categoría</th><th scope="col">Estado</th><th scope="col">PDF</th><th scope="col">Acciones</th></tr></thead>
   <tbody><tr th:each="l : ${libros}">
-    <th scope="row" th:text="${l.titulo}"></th><td th:text="${l.autor}"></td><td th:text="${l.categoria ?: '—'}"></td>
+    <th scope="row" th:text="${l.titulo}"></th><td th:text="${l.autor}"></td><td th:text="${l.categoria ?: 'Sin categoría'}"></td>
     <td th:text="${l.estado}"></td><td th:text="${l.archivo != null ? 'Registrado' : 'Pendiente'}"></td>
-    <td><a th:href="@{/admin/biblioteca/{id}/editar(id=${l.id})}">Editar</a>
-        <a th:if="${l.estado == 'activo'}" th:href="@{/admin/biblioteca/{id}/archivar(id=${l.id})}">Archivar</a></td>
+    <td>
+      <div class="catalog-actions">
+        <a class="button catalog-edit" th:href="@{/admin/biblioteca/{id}/editar(id=${l.id})}"
+           th:attr="aria-label=|Editar ${l.titulo}|">Editar</a>
+        <a class="button catalog-archive" th:if="${l.estado == 'activo'}"
+           th:href="@{/admin/biblioteca/{id}/archivar(id=${l.id})}"
+           th:attr="aria-label=|Archivar ${l.titulo}|">Archivar</a>
+      </div>
+    </td>
   </tr></tbody>
 </table></div>
 <nav class="paginacion" aria-label="Páginas de gestión de biblioteca">

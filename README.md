@@ -60,3 +60,17 @@ Separa las credenciales de migración y de operación. La cuenta de la aplicaci�
 - Los PDFs nuevos se validan, se limitan a 15 MB y se guardan con identificadores internos. Los libros históricos conservan sus metadatos. Edita una ficha para incorporar el PDF histórico desde el portal. Los archivos sustituidos se conservan en el volumen para respaldos.
 - Dirección exporta el reporte de asistencia. Dirección y biblioteca exportan el reporte de uso de biblioteca. Una lectura se cuenta cuando el usuario abre el PDF y la aplicación encuentra el archivo.
 - La suite de CI repite las pruebas con MySQL usando una base exclusiva de QA y datos ficticios.
+
+## Portal público de noticias
+
+Aplica las migraciones con el perfil `migrar` para habilitar noticias y
+avisos en una instalación existente. Desde **Noticias y avisos** en el panel
+administrativo se pueden publicar artículos con fotos y avisos de vacantes.
+También puedes publicar anuncios con fotos desde **Carrusel de la portada**
+en el tablero administrativo. Cada foto aparece como una diapositiva en
+la portada. Los invitados pueden leer las publicaciones y consultar los
+avisos de matrícula al final de la portada.
+
+Configura `COLEGIO_CONTACTO_CORREO_DIRECTOR` y `COLEGIO_CONTACTO_WHATSAPP`
+con los datos oficiales. Para WhatsApp incluye el código del país. El pie
+muestra los contactos cuando sus valores están configurados.

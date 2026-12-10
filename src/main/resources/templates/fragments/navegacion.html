@@ -11,9 +11,9 @@
     <nav class="primary-nav" id="nav-publica" aria-label="Navegación institucional">
       <a th:href="@{/}">Inicio</a>
       <a th:href="@{/nosotros}">Nosotros</a>
-      <a th:href="@{/servicios}">Servicios</a>
+      <a th:href="@{/noticias}">Noticias</a>
       <a th:href="@{/contacto}">Contacto</a>
-      <a class="button button-red nav-cta" th:href="@{/panel}">Portal escolar <span aria-hidden="true">↗</span></a>
+      <a class="button button-red nav-cta" th:href="@{/panel}">Portal escolar</a>
     </nav>
   </div>
 </header>
@@ -41,7 +41,15 @@
   <div class="mx-auto max-w-7xl px-5 lg:px-8 footer-inner">
     <div class="footer-identidad"><img th:src="@{/img/escudo-colegio.webp}" alt="Escudo institucional" width="52" height="52">
       <div><strong>I.E. N.° 135 Toribio Rodríguez de Mendoza</strong><p>Educando con amor y libertad</p></div></div>
-    <p>Portal escolar · Gestión académica y biblioteca digital</p>
+    <div class="footer-contacto">
+      <a th:if="${contactoDirector != null and !#strings.isEmpty(contactoDirector)}"
+         th:href="|mailto:${contactoDirector}|" th:text="|Dirección: ${contactoDirector}|"></a>
+      <a th:if="${contactoWhatsapp != null and !#strings.isEmpty(contactoWhatsapp)}"
+         th:href="|https://wa.me/${contactoWhatsapp}|" th:text="|WhatsApp: +${contactoWhatsapp}|" rel="noopener noreferrer"></a>
+      <a class="footer-facebook" href="https://web.facebook.com/toribio.rodriguez.135" rel="noopener noreferrer">
+        <span aria-hidden="true">f</span> Facebook del colegio
+      </a>
+    </div>
   </div>
 </footer>
 </body>

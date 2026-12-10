@@ -1,39 +1,102 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-    <title>Mi perfil | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-    <script defer th:src="@{/js/colegio.js}"></script>
-</head>
+<head th:replace="~{fragments/modulo :: head('Mi perfil')}"></head>
 <body class="antialiased">
 <header th:replace="~{fragments/navegacion :: interna}"></header>
-<main class="access-page">
-    <section class="access-card">
+<main class="content modulo perfil-page">
+    <div class="perfil-heading">
         <h1>Mi perfil</h1>
         <p th:text="${correo}"></p>
-        <p class="notice" th:if="${param.guardado}" role="status">Cambios guardados.</p>
-        <form th:action="@{/perfil}" th:object="${perfil}" method="post">
-            <label for="nombre">Nombre visible</label>
-            <input id="nombre" th:field="*{nombre}" maxlength="100" required>
-            <p class="notice notice-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
-            <button class="button button-red" type="submit">Guardar cambios</button>
-        </form>
-        <form class="access-card" method="post" th:action="@{/perfil/clave}">
-            <h2>Cambiar contraseña</h2>
+    </div>
+    <p class="notice notice-success" th:if="${param.guardado}" role="status">Cambios guardados.</p>
+
+    <div class="perfil-grid" th:if="${perfilAlumno != null}">
+        <section class="perfil-card" aria-labelledby="datos-alumno">
+            <h2 id="datos-alumno">Datos del estudiante</h2>
+            <p th:if="${perfilAlumno.datos == null}">Tu cuenta aún está pendiente de vincular a una matrícula.</p>
+            <dl th:if="${perfilAlumno.datos != null}" th:object="${perfilAlumno.datos}">
+                <div><dt>Nombre completo</dt><dd th:text="|*{nombres} *{apellidos}|"></dd></div>
+                <div><dt>Código de alumno</dt><dd th:text="*{codigo}"></dd></div>
+                <div><dt>Aula</dt><dd th:text="*{nivel == null ? 'Sin asignar' : nivel + ' ' + grado + ' ' + seccion}"></dd></div>
+                <div><dt>Año de matrícula</dt><dd th:text="*{anio ?: 'Sin asignar'}"></dd></div>
+                <div><dt>DNI</dt><dd th:text="*{dni ?: 'Sin registrar'}"></dd></div>
+                <div><dt>Fecha de nacimiento</dt><dd th:text="*{nacimiento == null ? 'Sin registrar' : #temporals.format(nacimiento, 'dd/MM/yyyy')}"></dd></div>
+                <div><dt>Dirección</dt><dd th:text="*{direccion ?: 'Sin registrar'}"></dd></div>
+                <div><dt>Apoderador</dt><dd th:text="*{apoderado ?: 'Sin registrar'}"></dd></div>
+                <div><dt>Teléfono de emergencia</dt><dd th:text="*{telefonoApoderado ?: 'Sin registrar'}"></dd></div>
+            </dl>
+        </section>
+        <div class="perfil-stack">
+            <section class="perfil-card" aria-labelledby="cursos-alumno">
+                <h2 id="cursos-alumno" th:text="|Cursos de ${perfilAlumno.anio}|"></h2>
+                <p th:if="${perfilAlumno.cursos.isEmpty()}">Aún no hay cursos asignados a tu aula para este año.</p>
+                <ul class="perfil-lista" th:unless="${perfilAlumno.cursos.isEmpty()}">
+                    <li th:each="curso : ${perfilAlumno.cursos}" th:text="${curso}"></li>
+                </ul>
+            </section>
+            <section class="perfil-card" aria-labelledby="lecturas-alumno">
+                <h2 id="lecturas-alumno">Libros consultados</h2>
+                <p th:if="${perfilAlumno.lecturas.isEmpty()}">Aquí aparecerán los libros que abras desde la biblioteca.</p>
+                <ul class="perfil-lista" th:unless="${perfilAlumno.lecturas.isEmpty()}">
+                    <li th:each="libro : ${perfilAlumno.lecturas}">
+                        <a th:if="${libro.activo}" th:href="@{/biblioteca/{id}(id=${libro.id})}" th:text="${libro.titulo}"></a>
+                        <strong th:unless="${libro.activo}" th:text="${libro.titulo}"></strong>
+                        <span th:text="${libro.autor}"></span>
+                        <time th:datetime="${libro.ultimaConsulta}" th:text="|Última consulta: ${#temporals.format(libro.ultimaConsulta, 'dd/MM/yyyy')}|"></time>
+                    </li>
+                </ul>
+                <a class="button button-outline" th:href="@{/biblioteca}">Ir a biblioteca</a>
+            </section>
+        </div>
+    </div>
+
+    <div class="perfil-grid" th:if="${perfilDocente != null}">
+        <section class="perfil-card" aria-labelledby="datos-docente">
+            <h2 id="datos-docente">Datos del docente</h2>
+            <p th:if="${perfilDocente.datos == null}">Tu cuenta aún está pendiente de vincular al equipo docente.</p>
+            <dl th:if="${perfilDocente.datos != null}" th:object="${perfilDocente.datos}">
+                <div><dt>Nombre completo</dt><dd th:text="|*{nombres} *{apellidos}|"></dd></div>
+                <div><dt>DNI</dt><dd th:text="*{dni}"></dd></div>
+                <div><dt>Especialidad</dt><dd th:text="*{especialidad}"></dd></div>
+                <div><dt>Correo registrado</dt><dd th:text="*{correo}"></dd></div>
+            </dl>
+        </section>
+        <section class="perfil-card" aria-labelledby="cursos-docente">
+            <h2 id="cursos-docente" th:text="|Cursos asignados en ${perfilDocente.anio}|"></h2>
+            <p th:if="${perfilDocente.cursos.isEmpty()}">Aún no tienes cursos asignados para este año.</p>
+            <ul class="perfil-lista" th:unless="${perfilDocente.cursos.isEmpty()}">
+                <li th:each="asignacion : ${perfilDocente.cursos}">
+                    <strong th:text="${asignacion.curso}"></strong>
+                    <span th:text="|${asignacion.nivel} · ${asignacion.grado} ${asignacion.seccion}|"></span>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="perfil-grid perfil-ajustes">
+        <section class="perfil-card" aria-labelledby="datos-cuenta">
+            <h2 id="datos-cuenta">Datos de la cuenta</h2>
+            <form th:action="@{/perfil}" th:object="${perfil}" method="post">
+                <label for="nombre">Nombre visible</label>
+                <input id="nombre" th:field="*{nombre}" maxlength="100" required>
+                <p class="notice notice-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+                <button class="button button-red" type="submit">Guardar cambios</button>
+            </form>
+        </section>
+        <section class="perfil-card" aria-labelledby="cambiar-clave">
+            <h2 id="cambiar-clave">Cambiar contraseña</h2>
             <p class="notice notice-error" role="alert" th:if="${errorClave}" th:text="${errorClave}"></p>
-            <label for="actual">Contraseña actual</label>
-            <input id="actual" name="actual" type="password" autocomplete="current-password" required>
-            <label for="nueva">Nueva contraseña</label>
-            <input id="nueva" name="nueva" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
-            <label for="confirmar">Repite la nueva contraseña</label>
-            <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
-            <button class="button button-dark" type="submit">Cambiar contraseña</button>
-        </form>
-    </section>
+            <form th:action="@{/perfil/clave}" method="post">
+                <label for="actual">Contraseña actual</label>
+                <input id="actual" name="actual" type="password" autocomplete="current-password" required>
+                <label for="nueva">Nueva contraseña</label>
+                <input id="nueva" name="nueva" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                <label for="confirmar">Repite la nueva contraseña</label>
+                <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                <button class="button button-dark" type="submit">Cambiar contraseña</button>
+            </form>
+        </section>
+    </div>
 </main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>

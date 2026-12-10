@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Noticias escolares')}"></head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main class="content modulo prensa-pagina">
+    <h1>Noticias escolares</h1>
+    <p th:if="${noticias.isEmpty()}">No hay noticias para mostrar en esta página.</p>
+    <div th:replace="~{fragments/noticias :: tarjetas(${noticias})}"></div>
+    <nav class="paginacion" aria-label="Páginas de noticias">
+        <a th:if="${pagina > 0}" th:href="@{/noticias(pagina=${pagina - 1})}">Anterior</a>
+        <a th:if="${siguiente}" th:href="@{/noticias(pagina=${pagina + 1})}">Siguiente</a>
+    </nav>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

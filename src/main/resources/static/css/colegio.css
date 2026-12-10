@@ -177,3 +177,21 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:#fffbfc}td form{margi
  .hero-qualities{margin-top:27px}.banner .content{padding:43px 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.button:hover,.card:hover{transform:none}}
+
+.portal-links .service-card {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 1.3rem;
+    border-top: 3px solid var(--red);
+}
+.portal-links .service-card:hover { border-top-color: #ae8017; }
+.login-mobile-back { display: none; }
+
+@media (max-width: 850px) {
+    .login-mobile-back { display: inline-block; margin-top: 1rem; }
+}
+
+.footer-contacto { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+.footer-contacto a { color: #fff; text-underline-offset: .22em; overflow-wrap: anywhere; }
+.footer-facebook { display: inline-flex; align-items: center; gap: .45rem; }
+.footer-facebook span { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: .25rem; background: #0866ff; font: bold 1.2rem Arial, sans-serif; }

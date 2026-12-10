@@ -134,4 +134,17 @@ CREATE TABLE bloqueo_catalogo(id INT PRIMARY KEY);
 INSERT INTO bloqueo_catalogo VALUES (1);
 CREATE TABLE acceso_intentos(usuario_id INT PRIMARY KEY,fallos INT NOT NULL,vence TIMESTAMP NOT NULL);
 CREATE TABLE auditoria_escolar(id BIGINT AUTO_INCREMENT PRIMARY KEY,actor VARCHAR(100),accion VARCHAR(50),referencia INTEGER,fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
-INSERT INTO Roles(nombre) VALUES ('ADMIN'),('DOCENTE'),('ALUMNO'),('BIBLIOTECA'),('DIRECTOR'),('USUARIO');
+INSERT INTO Roles(nombre) VALUES ('ADMIN'),('DOCENTE'),('ALUMNO'),('BIBLIOTECA'),('DIRECTOR'),('USUARIO');CREATE TABLE publicacion_escolar (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    contenido TEXT NOT NULL,
+    tipo VARCHAR(12) NOT NULL,
+    publicada_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE imagen_publicacion (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    publicacion_id INT NOT NULL,
+    datos BLOB NOT NULL,
+    CONSTRAINT fk_imagen_publicacion FOREIGN KEY (publicacion_id) REFERENCES publicacion_escolar(id) ON DELETE CASCADE
+);

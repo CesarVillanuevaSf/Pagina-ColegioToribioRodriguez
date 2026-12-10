@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head(${publicacion.titulo})}"></head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main class="content modulo">
+    <article class="prensa-articulo">
+        <a th:href="@{${publicacion.tipo.name() == 'NOTICIA' ? '/noticias' : '/invitados'}}"
+           th:text="${publicacion.tipo.name() == 'NOTICIA' ? 'Todas las noticias' : 'Volver a los anuncios'}"></a>
+        <header class="prensa-cabecera">
+            <time th:datetime="${publicacion.fecha}" th:text="${#temporals.format(publicacion.fecha, 'dd/MM/yyyy')}"></time>
+            <h1 th:text="${publicacion.titulo}"></h1>
+        </header>
+        <p class="prensa-texto" th:text="${publicacion.contenido}"></p>
+        <div class="prensa-galeria" th:unless="${imagenes.isEmpty()}" aria-label="Fotos de la publicación">
+            <a class="publicacion-imagen" th:each="foto, estado : ${imagenes}" th:href="@{/noticias/imagen/{id}(id=${foto})}">
+                <img th:src="@{/noticias/imagen/{id}(id=${foto})}" th:alt="|Foto ${estado.count} de ${publicacion.titulo}|" loading="lazy">
+            </a>
+        </div>
+    </article>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

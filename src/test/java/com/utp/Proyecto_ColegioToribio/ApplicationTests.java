@@ -138,6 +138,99 @@ class ApplicationTests {
     }
 
     @Test
+    void dejaInformacionInstitucionalPublicaYRequiereSesionParaServicios() throws Exception {
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Vacantes y matrícula")))
+                .andExpect(content().string(not(containsString("href=\"/servicios\""))));
+        mvc.perform(get("/nosotros")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Nuestro compromiso")));
+        mvc.perform(get("/contacto")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Correo institucional")));
+        mvc.perform(get("/servicios")).andExpect(redirectedUrl("/login"));
+        mvc.perform(get("/servicios").with(user(ALUMNO).roles("ALUMNO"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Biblioteca digital")));
+    }
+
+    @Test
+    void publicaNoticiasConFotosYDejaLosAvisosDisponiblesParaInvitados() throws Exception {
+        var pixels = new java.awt.image.BufferedImage(12, 12, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        var bytes = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(pixels, "png", bytes);
+        var foto = new MockMultipartFile("fotos", "actividad.png", "image/png", bytes.toByteArray());
+
+        mvc.perform(get("/admin/noticias").with(user(DOCENTE).roles("DOCENTE")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/admin/noticias").with(user(ADMIN).roles("ADMIN")))
+                .andExpect(status().isOk());
+        mvc.perform(multipart("/admin/noticias").file(foto).with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("titulo", "Día del Logro").param("tipo", "NOTICIA").param("contenido", "Exposición de proyectos."))
+                .andExpect(status().is3xxRedirection());
+        int noticia = jdbc.queryForObject("SELECT id FROM publicacion_escolar WHERE titulo = 'Día del Logro'", Integer.class);
+        int imagen = jdbc.queryForObject("SELECT id FROM imagen_publicacion WHERE publicacion_id = ?", Integer.class, noticia);
+
+        mvc.perform(get("/noticias")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Día del Logro")));
+        mvc.perform(get("/noticias/" + noticia)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Exposición de proyectos.")));
+        mvc.perform(get("/noticias/imagen/" + imagen)).andExpect(status().isOk())
+                .andExpect(content().contentType("image/jpeg"));
+
+        mvc.perform(post("/admin/noticias").with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("titulo", "Información de matrícula").param("tipo", "VACANTES")
+                .param("contenido", "Consulta con secretaría."))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(multipart("/admin/carrusel").file(foto).file(foto).with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("titulo", "Imágenes para la portada").param("tipo", "AVISO").param("contenido", "Actividad escolar."))
+                .andExpect(redirectedUrl("/admin/dashboard#carrusel-admin"));
+        int anuncio = jdbc.queryForObject("SELECT id FROM publicacion_escolar WHERE tipo = 'AVISO'", Integer.class);
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM imagen_publicacion WHERE publicacion_id = ?",
+                Integer.class, anuncio));
+        String portada = mvc.perform(get("/invitados")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Imágenes para la portada")))
+                .andExpect(content().string(containsString("Información de matrícula")))
+                .andExpect(content().string(not(containsString("data-carrusel-anterior"))))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.junit.jupiter.api.Assertions.assertTrue(
+                portada.indexOf("Noticias escolares</h2>") < portada.indexOf("Vacantes y matrícula</h2>"));
+        mvc.perform(get("/vacantes")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Información de matrícula")));
+    }
+
+    @Test
+    void soloElAdministradorPuedeEditarYEliminarUnAnuncio() throws Exception {
+        jdbc.update("""
+                INSERT INTO publicacion_escolar(id, titulo, contenido, tipo)
+                VALUES (401, 'Anuncio original', 'Texto original', 'AVISO')
+                """);
+        jdbc.update("INSERT INTO imagen_publicacion(id, publicacion_id, datos) VALUES (402, 401, ?)",
+                new byte[] { 1, 2, 3 });
+
+        String editar = "/admin/noticias/401/editar";
+        String eliminar = "/admin/noticias/401/eliminar";
+        mvc.perform(get(editar).with(user(ADMIN).roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("Anuncio original")));
+        mvc.perform(post(editar).with(user(DOCENTE).roles("DOCENTE")).with(csrf()))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(editar).with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("titulo", "Anuncio actualizado").param("contenido", "Texto nuevo").param("tipo", "AVISO"))
+                .andExpect(redirectedUrl("/admin/noticias#recientes"));
+        mvc.perform(get("/invitados")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Anuncio actualizado")));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM imagen_publicacion WHERE id = 402", Integer.class));
+
+        mvc.perform(get(eliminar).with(user(ADMIN).roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("Eliminar publicación")));
+        mvc.perform(get("/noticias/401")).andExpect(status().isOk());
+        mvc.perform(post(eliminar).with(user(ADMIN).roles("ADMIN"))).andExpect(status().isForbidden());
+        mvc.perform(post(eliminar).with(user(DOCENTE).roles("DOCENTE")).with(csrf()))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(eliminar).with(user(ADMIN).roles("ADMIN")).with(csrf()))
+                .andExpect(redirectedUrl("/admin/noticias#recientes"));
+        mvc.perform(get("/noticias/401")).andExpect(status().isNotFound());
+        mvc.perform(get("/noticias/imagen/402")).andExpect(status().isNotFound());
+    }
+
+    @Test
     void autenticaConCodigoYCorreoComparteLimiteYRecuperaAlVencer() throws Exception {
         mvc.perform(post("/login").with(csrf()).param("username","AL-01").param("password",CLAVE))
                 .andExpect(redirectedUrl("/panel"));
@@ -196,6 +289,30 @@ class ApplicationTests {
     }
 
     @Test
+    void tableroCuentaUnaVezCadaAlumnoPorSeccionYFecha() throws Exception {
+        jdbc.update("INSERT INTO curso(id, nombre_curso) VALUES (22, 'Comunicación')");
+        jdbc.update("INSERT INTO asignacion(id, docente_id, curso_id, aula_id) VALUES (43, 31, 22, 11)");
+        jdbc.update("""
+                INSERT INTO registro_asistencia(id, asignacion_id, fecha, hora_registro, individual)
+                VALUES (61, 41, ?, '08:00:00', TRUE), (62, 43, ?, '09:00:00', TRUE),
+                       (63, 42, ?, '08:00:00', TRUE)
+                """, HOY, HOY, HOY.minusDays(1));
+        jdbc.update("""
+                INSERT INTO detalle_asistencia(registro_id, alumno_id, estado_asistencia, observaciones)
+                VALUES (61, 51, 'presente', ''), (62, 51, 'tarde', ''),
+                       (61, 52, 'ausente', ''), (63, 53, 'presente', '')
+                """);
+
+        mvc.perform(get("/admin/dashboard").with(user(ADMIN).roles("ADMIN")).param("fecha", HOY.toString()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Administración escolar")))
+                .andExpect(content().string(containsString("Matriculados: 2")))
+                .andExpect(content().string(containsString("Asistieron: 1")))
+                .andExpect(content().string(containsString("Sin asistencia registrada para esta fecha.")))
+                .andExpect(content().string(not(containsString("Asistieron: 2"))));
+    }
+
+    @Test
     void registraCorrigeYProtegeElHistorialIndividual() throws Exception {
         var docente = user(DOCENTE).roles("DOCENTE");
         mvc.perform(get("/asistencia/registrar").with(docente).param("asignacion","41").param("fecha",HOY.toString()))
@@ -230,6 +347,39 @@ class ApplicationTests {
     private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder jornada(boolean editar) {
         return post("/asistencia/registrar").with(user(DOCENTE).roles("DOCENTE")).with(csrf())
                 .param("asignacion","41").param("fecha",HOY.toString()).param("editar",Boolean.toString(editar));
+    }
+
+    @Test
+    void perfilesMuestranSoloLosDatosAcademicosDeLaCuenta() throws Exception {
+        jdbc.update("INSERT INTO curso(id, nombre_curso) VALUES (22, 'Curso de otra sección')");
+        jdbc.update("UPDATE asignacion SET curso_id = 22 WHERE id = 42");
+        jdbc.update("""
+                INSERT INTO libro_digital(id, titulo, autor, editorial, año_publicacion, ruta_archivo)
+                VALUES (91, 'Lectura personal', 'Autora', 'Editorial', 2026, 'ejemplo.pdf')
+                """);
+        jdbc.update("INSERT INTO consulta_libro(usuario_id, libro_id) VALUES (112, 91)");
+
+        mvc.perform(get("/perfil").with(user(ALUMNO).roles("ALUMNO")).param("correo", "a2@example.test"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Ada Quispe")))
+                .andExpect(content().string(containsString("AL-01")))
+                .andExpect(content().string(containsString("Apoderado de prueba")))
+                .andExpect(content().string(containsString("555555")))
+                .andExpect(content().string(containsString("Matemática")))
+                .andExpect(content().string(containsString("Lectura personal")))
+                .andExpect(content().string(not(containsString("Curso de otra sección"))));
+
+        mvc.perform(get("/perfil").with(user("a2@example.test").roles("ALUMNO")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Lectura personal"))))
+                .andExpect(content().string(not(containsString("555555"))));
+
+        mvc.perform(get("/perfil").with(user(DOCENTE).roles("DOCENTE")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Ana Docente")))
+                .andExpect(content().string(containsString("Primaria · 2 A")))
+                .andExpect(content().string(not(containsString("Curso de otra sección"))))
+                .andExpect(content().string(not(containsString("555555"))));
     }
 
     @Test

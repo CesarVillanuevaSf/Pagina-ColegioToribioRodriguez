@@ -27,3 +27,19 @@ document.querySelectorAll("[data-password-toggle]").forEach((button) => {
     button.setAttribute("aria-pressed", String(shown));
   });
 });
+
+document.querySelectorAll("[data-carrusel]").forEach((carrusel) => {
+    const pista = carrusel.querySelector(".carrusel-pista");
+    const diapositivas = Array.from(pista.children);
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (diapositivas.length < 2) return;
+
+    const paso = () => diapositivas[1].offsetLeft - diapositivas[0].offsetLeft;
+    window.setInterval(() => {
+        if (document.hidden || reducirMovimiento.matches || carrusel.matches(":hover, :focus-within")) return;
+        const ancho = paso();
+        if (ancho <= 0) return;
+        const siguiente = (Math.round(pista.scrollLeft / ancho) + 1) % diapositivas.length;
+        pista.scrollTo({ left: siguiente * ancho, behavior: siguiente === 0 ? "instant" : "smooth" });
+    }, 6500);
+});

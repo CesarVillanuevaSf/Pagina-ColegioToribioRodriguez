@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/modulo :: head('Cuentas escolares')}"></head>
-<body class="antialiased">
-<header th:replace="~{fragments/navegacion :: interna}"></header>
-<main><section class="banner"><div class="content"><h1>Cuentas escolares</h1></div></section>
+<body class="antialiased admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('cuentas')}"></aside>
+<main class="admin-main"><section class="banner"><div class="content"><h1>Cuentas escolares</h1></div></section>
 <section class="content modulo">
 
 <div th:replace="~{fragments/modulo :: mensajes}"></div>
