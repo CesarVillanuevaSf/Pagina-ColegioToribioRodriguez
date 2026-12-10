@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Fichas de alumnos')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Fichas de alumnos</h1></div></section>
+<section class="content modulo">
+
+<form class="filtros" method="get" th:action="@{/alumnos}">
+  <label>Aula <select name="aula"><option value="">Mis aulas</option>
+    <option th:each="a : ${aulas}" th:value="${a.aula}" th:selected="${a.aula == aula}" th:text="|${a.nivel} ${a.grado}° ${a.seccion} · ${a.anio}|"></option>
+  </select></label>
+  <label>Apellido o código <input name="q" maxlength="100" th:value="${q}"></label>
+  <button class="button button-dark">Buscar</button>
+</form>
+<p class="notice" th:if="${alumnos.isEmpty()}">No se encontraron alumnos.</p>
+<ul class="lista-modulo"><li th:each="a : ${alumnos}"><a th:href="@{/alumnos/{id}(id=${a.id})}" th:text="|${a.apellidos}, ${a.nombres} · ${a.codigo}|"></a></li></ul>
+<nav class="paginacion" aria-label="Páginas de alumnos">
+  <a th:if="${pagina > 0}" th:href="@{/alumnos(aula=${aula},q=${q},pagina=${pagina - 1})}">Anterior</a>
+  <a th:if="${siguiente}" th:href="@{/alumnos(aula=${aula},q=${q},pagina=${pagina + 1})}">Siguiente</a>
+</nav>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

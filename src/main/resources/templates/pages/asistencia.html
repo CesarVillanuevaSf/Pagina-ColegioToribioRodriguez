@@ -1,38 +1,41 @@
 <!doctype html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-    <title>Asistencia | Colegio Toribio</title>
-    <link rel="stylesheet" th:href="@{/css/tailwind.css}">
-    <link rel="stylesheet" th:href="@{/css/colegio.css}">
-    <script defer th:src="@{/js/colegio.js}"></script>
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Historial de asistencia')}"></head>
 <body class="antialiased">
 <header th:replace="~{fragments/navegacion :: interna}"></header>
-<main>
-    <section class="banner"><div class="content"><h1>Asistencia</h1><p>Últimos registros disponibles para tu cuenta.</p></div></section>
-    <section class="content" aria-label="Registros de asistencia">
-        <p><a class="button button-red" th:href="@{/asistencia/registrar}">Registrar asistencia</a></p>
-        <p class="notice" th:if="${param.guardado}" role="status">Registro guardado.</p>
-        <p class="notice" th:if="${registros.isEmpty()}">Todavía no hay registros de asistencia para mostrar.</p>
-        <div class="table-wrap" th:unless="${registros.isEmpty()}">
-            <table>
-                <thead><tr><th scope="col">Fecha</th><th scope="col">Curso</th><th scope="col">Grado</th><th scope="col">Sección</th><th scope="col">Estado</th></tr></thead>
-                <tbody>
-                    <tr th:each="registro : ${registros}">
-                        <td th:text="${registro.fecha}"></td>
-                        <td th:text="${registro.curso}"></td>
-                        <td th:text="${registro.grado}"></td>
-                        <td th:text="${registro.seccion}"></td>
-                        <td th:text="${registro.estado}"></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-</main>
+<main><section class="banner"><div class="content"><h1>Historial de asistencia</h1></div></section>
+<section class="content modulo">
+
+<a sec:authorize="hasRole('DOCENTE')" class="button button-red" th:href="@{/asistencia/registrar}">Registrar o corregir asistencia</a>
+<p class="notice notice-success" role="status" th:if="${guardado}" th:text="${guardado}"></p>
+<form class="filtros" method="get" th:action="@{/asistencia}">
+  <label>Curso <select name="curso"><option value="">Todos</option>
+    <option th:each="c : ${cursos}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${f.curso == c.id}"></option>
+  </select></label>
+  <label th:if="${docente}">Aula <select name="aula"><option value="">Todas</option>
+    <option th:each="a : ${asignaciones}" th:value="${a.aula}" th:selected="${f.aula == a.aula}" th:text="|${a.nivel} ${a.grado}° ${a.seccion} · ${a.anio}|"></option>
+  </select></label>
+  <label>Desde <input type="date" name="desde" th:value="${f.desde}"></label>
+  <label>Hasta <input type="date" name="hasta" th:value="${f.hasta}"></label>
+  <button class="button button-dark">Consultar</button>
+</form>
+<p class="notice notice-error" role="alert" th:if="${!f.fechasValidas()}">La fecha de inicio debe ser anterior o igual al fin.</p>
+<p class="notice" th:if="${f.fechasValidas() and registros.isEmpty()}">No se encontraron registros para estos filtros.</p>
+<dl class="totales" th:unless="${totales.isEmpty()}">
+  <div th:each="t : ${totales}"><dt th:text="${t.estado}"></dt><dd th:text="${t.cantidad}"></dd></div>
+</dl>
+<div class="table-wrap" th:unless="${registros.isEmpty()}"><table>
+  <thead><tr><th scope="col">Fecha</th><th scope="col">Curso</th><th scope="col">Aula</th><th scope="col">Alumno</th><th scope="col">Estado</th><th scope="col">Observación</th></tr></thead>
+  <tbody><tr th:each="r : ${registros}">
+    <td th:text="${r.fecha}"></td><td th:text="${r.curso}"></td><td th:text="|${r.nivel} ${r.grado}° ${r.seccion}|"></td>
+    <td th:text="${r.alumno ?: 'Registro general'}"></td><td th:text="${r.estado ?: '—'}"></td><td th:text="${r.observacion ?: '—'}"></td>
+  </tr></tbody>
+</table></div>
+<nav class="paginacion" aria-label="Páginas de asistencia">
+  <a th:if="${pagina > 0}" th:href="@{/asistencia(curso=${f.curso},aula=${f.aula},desde=${f.desde},hasta=${f.hasta},pagina=${pagina - 1})}">Anterior</a>
+  <a th:if="${siguiente}" th:href="@{/asistencia(curso=${f.curso},aula=${f.aula},desde=${f.desde},hasta=${f.hasta},pagina=${pagina + 1})}">Siguiente</a>
+</nav>
+</section></main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
 </body>
 </html>

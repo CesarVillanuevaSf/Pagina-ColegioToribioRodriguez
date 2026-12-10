@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Reporte de asistencia')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Reporte de asistencia</h1></div></section>
+<section class="content modulo">
+
+<form class="filtros" method="get" th:action="@{/reportes/asistencia}">
+  <label>Desde <input type="date" name="desde" required th:value="${f.desde}"></label>
+  <label>Hasta <input type="date" name="hasta" required th:value="${f.hasta}"></label>
+  <label>Nivel <input name="nivel" maxlength="50" th:value="${f.nivel}"></label>
+  <label>Grado <input name="grado" type="number" min="1" max="20" th:value="${f.grado}"></label>
+  <label>Sección <input name="seccion" maxlength="1" th:value="${f.seccion}"></label>
+  <label>Curso <select name="curso"><option value="">Todos</option>
+    <option th:each="c : ${cursos}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${f.curso == c.id}"></option>
+  </select></label>
+  <button class="button button-dark">Generar reporte</button>
+  <button class="button button-outline" name="exportar" value="true" th:unless="${grupos.isEmpty()}">Exportar PDF</button>
+</form>
+<div th:replace="~{fragments/modulo :: mensajes}"></div>
+<p class="notice notice-error" role="alert" th:if="${errorExportacion}" th:text="${errorExportacion}"></p>
+<p class="notice" th:if="${consultado and grupos.isEmpty()}">No hay registros individuales en el período seleccionado.</p>
+<div class="table-wrap" th:unless="${grupos.isEmpty()}"><table>
+  <thead><tr><th scope="col">Aula y curso</th><th scope="col">Estado</th><th scope="col">Cantidad</th><th scope="col">Porcentaje</th></tr></thead>
+  <tbody th:each="g : ${grupos}"><tr th:each="e : ${g.estados}">
+    <th scope="row" th:text="${g.nombre}"></th><td th:text="${e.estado}"></td>
+    <td th:text="${e.cantidad}"></td><td th:text="|${e.porcentaje}%|"></td>
+  </tr></tbody>
+</table></div>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${titulo + ' · Colegio Toribio'}">Colegio Toribio</title>
+<link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
+<link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}">
+<link rel="stylesheet" th:href="@{/css/modulos.css}"><script defer th:src="@{/js/colegio.js}"></script>
+</head><body>
+<div th:fragment="mensajes">
+  <p class="notice notice-error" role="alert" th:if="${error}" th:text="${error}"></p>
+  <p class="notice notice-success" role="status" th:if="${aviso}" th:text="${aviso}"></p>
+</div>
+</body></html>

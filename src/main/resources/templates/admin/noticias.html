@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Publicaciones escolares')}"></head>
+<body class="admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('noticias')}"></aside>
+<main class="admin-main">
+    <section class="content modulo prensa-pagina">
+        <h1 th:text="${idEdicion == null ? 'Publicaciones escolares' : 'Editar publicación'}"></h1>
+        <div th:replace="~{fragments/modulo :: mensajes}"></div>
+        <form class="access-card formulario-modulo" th:object="${formulario}"
+              th:action="${idEdicion == null} ? @{/admin/noticias} : @{/admin/noticias/{id}/editar(id=${idEdicion})}" method="post" enctype="multipart/form-data">
+            <ul class="notice notice-error" th:if="${#fields.hasAnyErrors()}" role="alert">
+                <li th:each="mensaje : ${#fields.allErrors()}" th:text="${mensaje}"></li>
+            </ul>
+            <label>Tipo
+                <select th:field="*{tipo}" required>
+                    <option value="NOTICIA">Noticia</option>
+                    <option value="AVISO">Aviso para el carrusel</option>
+                    <option value="VACANTES">Aviso de vacantes</option>
+                </select>
+            </label>
+            <label>Título <input th:field="*{titulo}" maxlength="150" required></label>
+            <label>Contenido <textarea th:field="*{contenido}" maxlength="10000" rows="9" required></textarea></label>
+            <label>Fotos <input type="file" name="fotos" accept="image/jpeg,image/png" multiple aria-describedby="ayuda-fotos"></label>
+            <p id="ayuda-fotos">Hasta 4 fotos JPG o PNG de 3 MB cada una. Usa fotografías autorizadas para difusión pública.</p>
+            <div th:if="${idEdicion != null}">
+                <p>Deja el campo vacío para conservar las fotos. Si subes otras, reemplazarán la galería actual.</p>
+                <div class="publicacion-miniaturas">
+                    <div class="publicacion-imagen" th:each="foto : ${fotosActuales}">
+                        <img th:src="@{/noticias/imagen/{id}(id=${foto})}" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="catalog-actions">
+                <button class="button button-red" type="submit"
+                        th:text="${idEdicion == null ? 'Publicar' : 'Guardar cambios'}"></button>
+                <a class="button button-outline" th:if="${idEdicion != null}" th:href="@{/admin/noticias#recientes}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+    <section class="content modulo" aria-labelledby="recientes">
+        <h2 id="recientes">Publicaciones recientes</h2>
+        <p th:if="${publicaciones.isEmpty()}">Aún no hay publicaciones.</p>
+        <ul class="publicaciones-admin">
+            <li th:each="articulo : ${publicaciones}">
+                <div>
+                    <span class="publicacion-tipo" th:switch="${articulo.tipo.name()}">
+                        <span th:case="'AVISO'">Anuncio del carrusel</span>
+                        <span th:case="'VACANTES'">Vacantes</span>
+                        <span th:case="*">Noticia</span>
+                    </span>
+                    <h3><a th:href="@{/noticias/{id}(id=${articulo.id})}" th:text="${articulo.titulo}"></a></h3>
+                    <time th:datetime="${articulo.fecha}" th:text="${#temporals.format(articulo.fecha, 'dd/MM/yyyy')}"></time>
+                </div>
+                <div class="catalog-actions">
+                    <a class="button catalog-edit" th:href="@{/admin/noticias/{id}/editar(id=${articulo.id})}"
+                       th:attr="aria-label=|Editar ${articulo.titulo}|">Editar</a>
+                    <a class="button catalog-archive" th:href="@{/admin/noticias/{id}/eliminar(id=${articulo.id})}"
+                       th:attr="aria-label=|Eliminar ${articulo.titulo}|">Eliminar</a>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

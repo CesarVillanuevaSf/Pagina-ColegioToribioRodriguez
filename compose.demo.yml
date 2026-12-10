@@ -1,0 +1,53 @@
+name: colegio-demo
+
+x-configuracion-demo: &configuracion-demo
+  DB_URL: jdbc:mysql://mysql:3306/colegio_demo
+  DB_USERNAME: colegio_demo
+  DB_PASSWORD: DemoMysql2026!
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: colegio_demo
+      MYSQL_USER: colegio_demo
+      MYSQL_PASSWORD: DemoMysql2026!
+    volumes:
+      - mysql-demo:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -N -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+      start_period: 20s
+
+  migracion:
+    image: colegio-toribio-demo:local
+    build: .
+    environment:
+      <<: *configuracion-demo
+      SPRING_PROFILES_ACTIVE: migrar
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  portal:
+    image: colegio-toribio-demo:local
+    pull_policy: never
+    environment:
+      <<: *configuracion-demo
+      SPRING_PROFILES_ACTIVE: demo
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - libros-demo:/var/lib/colegio/biblioteca
+    depends_on:
+      migracion:
+        condition: service_completed_successfully
+
+volumes:
+  mysql-demo:
+  libros-demo:

@@ -9,7 +9,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
+		var contexto = SpringApplication.run(Application.class, args);
+		if (contexto.getEnvironment().matchesProfiles("migrar", "aprovisionar")) {
+			contexto.close();
+		}
 	}
 
 }

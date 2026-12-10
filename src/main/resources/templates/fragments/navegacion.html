@@ -11,9 +11,9 @@
     <nav class="primary-nav" id="nav-publica" aria-label="Navegación institucional">
       <a th:href="@{/}">Inicio</a>
       <a th:href="@{/nosotros}">Nosotros</a>
-      <a th:href="@{/servicios}">Servicios</a>
+      <a th:href="@{/noticias}">Noticias</a>
       <a th:href="@{/contacto}">Contacto</a>
-      <a class="button button-red nav-cta" th:href="@{/panel}">Portal escolar <span aria-hidden="true">↗</span></a>
+      <a class="button button-red nav-cta" th:href="@{/panel}">Portal escolar</a>
     </nav>
   </div>
 </header>
@@ -26,9 +26,10 @@
     <button class="nav-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-interna"><span></span><span></span><span></span></button>
     <nav class="primary-nav" id="nav-interna" aria-label="Módulos del colegio">
       <a th:href="@{/panel}">Panel</a>
-      <a th:href="@{/biblioteca}">Biblioteca</a>
+      <a sec:authorize="hasAnyRole('DOCENTE','ALUMNO','BIBLIOTECA','ADMIN')" th:href="@{/biblioteca}">Biblioteca</a>
       <a th:href="@{/agenda}">Agenda</a>
-      <a sec:authorize="hasAnyRole('ADMIN','DOCENTE','DIRECTOR')" th:href="@{/asistencia}">Asistencia</a>
+      <a sec:authorize="hasAnyRole('ADMIN','DOCENTE','DIRECTOR','ALUMNO')" th:href="@{/asistencia}">Asistencia</a>
+      <a sec:authorize="hasRole('DOCENTE')" th:href="@{/alumnos}">Alumnos</a>
       <a sec:authorize="hasAnyRole('ADMIN','DIRECTOR')" th:href="@{/admin/dashboard}">Administración</a>
       <a sec:authorize="hasRole('BIBLIOTECA')" th:href="@{/admin/biblioteca}">Gestionar libros</a>
       <a th:href="@{/perfil}">Mi perfil</a>
@@ -40,7 +41,15 @@
   <div class="mx-auto max-w-7xl px-5 lg:px-8 footer-inner">
     <div class="footer-identidad"><img th:src="@{/img/escudo-colegio.webp}" alt="Escudo institucional" width="52" height="52">
       <div><strong>I.E. N.° 135 Toribio Rodríguez de Mendoza</strong><p>Educando con amor y libertad</p></div></div>
-    <p>Portal escolar · Gestión académica y biblioteca digital</p>
+    <div class="footer-contacto">
+      <a th:if="${contactoDirector != null and !#strings.isEmpty(contactoDirector)}"
+         th:href="|mailto:${contactoDirector}|" th:text="|Dirección: ${contactoDirector}|"></a>
+      <a th:if="${contactoWhatsapp != null and !#strings.isEmpty(contactoWhatsapp)}"
+         th:href="|https://wa.me/${contactoWhatsapp}|" th:text="|WhatsApp: +${contactoWhatsapp}|" rel="noopener noreferrer"></a>
+      <a class="footer-facebook" href="https://web.facebook.com/toribio.rodriguez.135" rel="noopener noreferrer">
+        <span aria-hidden="true">f</span> Facebook del colegio
+      </a>
+    </div>
   </div>
 </footer>
 </body>

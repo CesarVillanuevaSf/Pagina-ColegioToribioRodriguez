@@ -34,16 +34,14 @@ build/
 /.env
 node_modules/
 .env.local
-
+/datos/
 
 # Variables de entorno
 .env.*
 !.env.example
 
-# Archivos de registro
+# Archivos de registro y temporales
 *.log
-
-# Archivos temporales
 *.tmp
 .DS_Store
 Thumbs.db

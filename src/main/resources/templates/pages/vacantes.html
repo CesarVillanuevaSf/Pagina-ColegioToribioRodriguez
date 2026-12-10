@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Vacantes y matrícula')}"></head>
+<body>
+<header th:replace="~{fragments/navegacion :: publica}"></header>
+<main class="content modulo prensa-pagina">
+    <div class="prensa-heading">
+        <h1>Vacantes y matrícula</h1>
+        <a class="button button-outline" th:href="@{/contacto}">Contactar al colegio</a>
+    </div>
+    <p th:if="${vacantes.isEmpty()}">Aún no hay avisos de vacantes. Consulta con secretaría para conocer el proceso de matrícula.</p>
+    <div th:replace="~{fragments/noticias :: tarjetas(${vacantes})}"></div>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

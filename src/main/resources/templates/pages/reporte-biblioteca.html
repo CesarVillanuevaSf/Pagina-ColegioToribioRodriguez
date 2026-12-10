@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/modulo :: head('Uso de biblioteca')}"></head>
+<body class="antialiased">
+<header th:replace="~{fragments/navegacion :: interna}"></header>
+<main><section class="banner"><div class="content"><h1>Uso de biblioteca</h1></div></section>
+<section class="content modulo">
+
+<form class="filtros" method="get" th:action="@{/reportes/biblioteca}">
+  <label>Desde <input type="date" name="desde" required th:value="${f.desde}"></label>
+  <label>Hasta <input type="date" name="hasta" required th:value="${f.hasta}"></label>
+  <label>Categoría <select name="categoria"><option value="">Todas</option>
+    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}" th:selected="${f.categoria == c.id}"></option>
+  </select></label>
+  <button class="button button-dark">Generar reporte</button>
+  <button class="button button-outline" name="exportar" value="true" th:if="${total > 0}">Exportar PDF</button>
+</form>
+<div th:replace="~{fragments/modulo :: mensajes}"></div>
+<p class="notice notice-error" role="alert" th:if="${errorExportacion}" th:text="${errorExportacion}"></p>
+<p class="notice" th:if="${consultado and total == 0}">No hay consultas en el período seleccionado.</p>
+<dl class="totales" th:if="${total > 0}"><div><dt>Total de lecturas</dt><dd th:text="${total}"></dd></div></dl>
+<div class="cards" th:if="${total > 0}">
+  <section class="card"><h2>Libros más consultados</h2>
+    <ol class="lista-modulo"><li th:each="x : ${ranking}" th:text="|${x.nombre} · ${x.cantidad}|"></li></ol>
+  </section>
+  <section class="card"><h2>Lecturas por categoría</h2>
+    <ul class="lista-modulo"><li th:each="x : ${porCategoria}" th:text="|${x.nombre} · ${x.cantidad}|"></li></ul>
+  </section>
+</div>
+</section></main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

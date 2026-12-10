@@ -1,48 +1,50 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ac2638"><meta name="description" content="Portal escolar de la I.E. N.° 135 Toribio Rodríguez de Mendoza: gestión académica y biblioteca digital.">
-  <title>Inicio | I.E. N.° 135 Toribio Rodríguez de Mendoza</title>
-  <link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}">
-  <link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}">
-  <script defer th:src="@{/js/colegio.js}"></script>
-</head>
-<body class="antialiased">
+<head th:replace="~{fragments/modulo :: head('Inicio')}"></head>
+<body>
 <header th:replace="~{fragments/navegacion :: publica}"></header>
 <main>
-  <section class="hero" aria-labelledby="titulo-hero">
-    <div class="hero-shell mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
-      <div class="hero-copy" data-reveal>
-        <p class="eyebrow hero-eyebrow"><span class="status-dot" aria-hidden="true"></span> Portal de la comunidad educativa</p>
-        <h1 id="titulo-hero">Educamos hoy,<br><span>construimos</span> el mañana.</h1>
-        <p class="hero-lede">Bienvenidos al portal de la I.E. N.° 135 Toribio Rodríguez de Mendoza. Información escolar, gestión académica y recursos de lectura en un mismo lugar.</p>
-        <div class="hero-actions flex flex-wrap gap-3">
-          <a class="button button-white" th:href="@{/panel}">Ingresar al portal <span aria-hidden="true">↗</span></a>
-          <a class="button button-glass" th:href="@{/nosotros}">Conoce el colegio <span aria-hidden="true">→</span></a>
+    <section class="portada-colegio" aria-labelledby="bienvenida">
+        <div class="content portada-contenido">
+            <h1 id="bienvenida">Colegio Toribio Rodríguez de Mendoza</h1>
         </div>
-        <div class="hero-qualities"><span>Educación</span><span>Comunidad</span><span>Innovación</span></div>
-      </div>
-      <div class="hero-visual" data-reveal>
-        <div class="visual-surface">
-          <img class="school-photo" th:src="@{/img/fachada-colegio.webp}" alt="Fachada de la I.E. N.° 135 Toribio Rodríguez de Mendoza" loading="eager">
-          <div class="photo-shade"></div>
-          <div class="photo-badge"><img th:src="@{/img/escudo-colegio.webp}" alt="Escudo del colegio" width="110" height="110"><div><strong>I.E. N.° 135</strong><span>San Juan de Lurigancho, Lima</span></div></div>
-        </div>
-        <div class="visual-orbit" aria-hidden="true"></div>
-      </div>
+    </section>
+
+    <div id="informacion-publica" class="content modulo portada-publica">
+        <section aria-labelledby="titulo-anuncios" th:unless="${anuncios.isEmpty()}">
+            <h2 id="titulo-anuncios">Anuncios del colegio</h2>
+            <div class="carrusel" data-carrusel>
+                <div class="carrusel-pista" id="anuncios" tabindex="0" aria-label="Anuncios disponibles">
+                    <article class="carrusel-aviso" th:each="diapositiva : ${anuncios}" th:with="aviso=${diapositiva.publicacion}">
+                        <div class="publicacion-imagen carrusel-imagen" th:if="${diapositiva.foto != null}">
+                            <img th:src="@{/noticias/imagen/{id}(id=${diapositiva.foto})}" alt="" loading="lazy">
+                        </div>
+                        <div class="carrusel-texto">
+                            <h3><a th:href="@{/noticias/{id}(id=${aviso.id})}" th:text="${aviso.titulo}"></a></h3>
+                            <p th:text="${aviso.resumen()}"></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-noticias">
+            <div class="prensa-heading">
+                <h2 id="titulo-noticias">Noticias escolares</h2>
+                <a class="button button-outline" th:href="@{/noticias}">Ver todas las noticias</a>
+            </div>
+            <p th:if="${noticias.isEmpty()}">Aún no hay noticias publicadas.</p>
+            <div th:replace="~{fragments/noticias :: tarjetas(${noticias})}"></div>
+        </section>
+        <section aria-labelledby="titulo-vacantes">
+            <div class="vacantes-destacado">
+                <div><h2 id="titulo-vacantes">Vacantes y matrícula</h2><p>Consulta los avisos publicados y cómo comunicarte con el colegio.</p></div>
+                <a class="button button-red" th:href="@{/vacantes}">Consultar vacantes</a>
+            </div>
+            <div th:replace="~{fragments/noticias :: tarjetas(${vacantes})}"></div>
+        </section>
     </div>
-    <div class="hero-bottom-line" aria-hidden="true"></div>
-  </section>
-  <section class="content content-services" aria-labelledby="accesos" data-reveal>
-    <div class="section-heading"><div><p class="eyebrow">Todo en un solo lugar</p><h2 id="accesos">Servicios para nuestra comunidad</h2></div><p>Herramientas sencillas para acompañar el día a día de estudiantes y docentes.</p></div>
-    <div class="cards">
-      <a class="card service-card" th:href="@{/biblioteca}"><span class="service-icon" aria-hidden="true">▤</span><div><h3>Biblioteca digital</h3><p>Explora los títulos y materiales disponibles en el catálogo escolar.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
-      <a class="card service-card" th:href="@{/panel}"><span class="service-icon" aria-hidden="true">▦</span><div><h3>Gestión académica</h3><p>Accede a tu panel y a las funciones autorizadas para tu cuenta.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
-      <a class="card service-card" th:href="@{/agenda}"><span class="service-icon" aria-hidden="true">▣</span><div><h3>Agenda escolar</h3><p>Consulta actividades y eventos programados por la institución.</p></div><span class="card-arrow" aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-  <section class="content" data-reveal><div class="closing-strip"><div><p class="eyebrow">Nuestra identidad</p><h2>Educando con amor y libertad.</h2><p>Una comunidad que aprende, comparte y crece.</p></div><a class="button button-red" th:href="@{/servicios}">Descubrir los servicios <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer th:replace="~{fragments/navegacion :: pie}"></footer>
-</body></html>
+</body>
+</html>

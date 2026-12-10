@@ -1,23 +1,72 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel de indicadores | Colegio Toribio</title>
-<link rel="icon" type="image/webp" th:href="@{/img/escudo-colegio.webp}"><link rel="stylesheet" th:href="@{/css/tailwind.css}"><link rel="stylesheet" th:href="@{/css/colegio.css}"><script defer th:src="@{/js/colegio.js}"></script></head>
-<body class="antialiased"><header th:replace="~{fragments/navegacion :: interna}"></header>
-<main>
-<section class="banner"><div class="content banner-inner" data-reveal><p class="eyebrow">Información institucional</p><h1>Panel de indicadores</h1><p>Una vista general de los registros disponibles en el colegio.</p></div></section>
-<section class="content" data-reveal><div class="section-heading"><div><p class="eyebrow">Resumen</p><h2>El colegio en números</h2></div><p>Los valores provienen de la base de datos.</p></div>
-<dl class="metric-grid grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-<div class="metric-card"><dt>Alumnos registrados</dt><dd class="metric" th:text="${indicadores.alumnos}">0</dd><span class="metric-icon" aria-hidden="true">◈</span></div>
-<div class="metric-card"><dt>Docentes</dt><dd class="metric" th:text="${indicadores.docentes}">0</dd><span class="metric-icon" aria-hidden="true">◎</span></div>
-<div class="metric-card"><dt>Libros activos</dt><dd class="metric" th:text="${indicadores.libros}">0</dd><span class="metric-icon" aria-hidden="true">▤</span></div>
-<div class="metric-card"><dt>Registros de asistencia</dt><dd class="metric" th:text="${indicadores.asistencias}">0</dd><span class="metric-icon" aria-hidden="true">✓</span></div>
-</dl></section>
-<section class="content content-section" sec:authorize="hasRole('ADMIN')" data-reveal><div class="section-heading"><div><p class="eyebrow">Administración</p><h2>Módulos de gestión</h2></div></div>
-<div class="cards">
-<a class="card service-card" th:href="@{/admin/docentes}"><span class="service-icon">◎</span><div><h3>Equipo docente</h3><p>Directorio y especialidades.</p></div><span class="card-arrow">↗</span></a>
-<a class="card service-card" th:href="@{/admin/biblioteca}"><span class="service-icon">▤</span><div><h3>Gestionar biblioteca</h3><p>Administración del catálogo.</p></div><span class="card-arrow">↗</span></a>
-<a class="card service-card" th:href="@{/admin/usuarios}"><span class="service-icon">◉</span><div><h3>Cuentas escolares</h3><p>Usuarios y roles registrados.</p></div><span class="card-arrow">↗</span></a>
-<a class="card service-card" th:href="@{/admin/agenda}"><span class="service-icon">▣</span><div><h3>Gestionar agenda</h3><p>Actividades institucionales.</p></div><span class="card-arrow">↗</span></a>
-</div></section>
-<section class="content" sec:authorize="hasRole('DIRECTOR')"><p class="notice">Como director, puedes consultar este resumen y los registros de asistencia. Las funciones de edición siguen restringidas al personal autorizado.</p><a class="button button-red" th:href="@{/asistencia}">Consultar asistencia ↗</a></section>
-</main><footer th:replace="~{fragments/navegacion :: pie}"></footer></body></html>
+<head th:replace="~{fragments/modulo :: head('Tablero administrativo')}"></head>
+<body class="antialiased admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('tablero')}"></aside>
+<main class="admin-main">
+    <section class="admin-content" aria-labelledby="tablero">
+        <h1 id="tablero">Tablero administrativo</h1>
+        <dl class="admin-summary">
+            <div class="metric-card"><dt>Alumnos registrados</dt><dd class="metric" th:text="${indicadores.alumnos}">0</dd></div>
+            <div class="metric-card"><dt>Docentes</dt><dd class="metric" th:text="${indicadores.docentes}">0</dd></div>
+            <div class="metric-card"><dt>Libros activos</dt><dd class="metric" th:text="${indicadores.libros}">0</dd></div>
+            <div class="metric-card"><dt>Registros de asistencia</dt><dd class="metric" th:text="${indicadores.asistencias}">0</dd></div>
+        </dl>
+
+        <section class="admin-chart" aria-labelledby="asistencia-seccion">
+            <div class="admin-chart-heading">
+                <div>
+                    <h2 id="asistencia-seccion">Matrícula y asistencia por sección</h2>
+                    <p>Asistieron los alumnos marcados como presentes o tarde en al menos una clase del día.</p>
+                </div>
+                <form class="admin-date" th:action="@{/admin/dashboard}" method="get">
+                    <label for="fecha">Fecha
+                        <input type="date" id="fecha" name="fecha" th:value="${fecha}" required>
+                    </label>
+                    <button class="button button-red" type="submit">Consultar</button>
+                </form>
+            </div>
+            <p th:if="${secciones.isEmpty()}">No hay secciones para el año de la fecha seleccionada.</p>
+            <ul class="admin-chart-list" th:unless="${secciones.isEmpty()}">
+                <li th:each="seccion : ${secciones}">
+                    <h3 th:text="|${seccion.nivel} · ${seccion.grado} ${seccion.seccion}|"></h3>
+                    <div class="admin-bar-row">
+                        <span th:text="|Matriculados: ${seccion.matriculados}|"></span>
+                        <meter class="admin-bar admin-bar-enrollment" min="0" th:max="${escala}"
+                               th:value="${seccion.matriculados}" aria-hidden="true"></meter>
+                    </div>
+                    <div class="admin-bar-row">
+                        <span th:text="|Asistieron: ${seccion.asistieron}|"></span>
+                        <meter class="admin-bar admin-bar-attendance" min="0" th:max="${escala}"
+                               th:value="${seccion.asistieron}" aria-hidden="true"></meter>
+                    </div>
+                    <p class="admin-coverage" th:if="${seccion.matriculados > 0 and seccion.registrados == 0}">
+                        Sin asistencia registrada para esta fecha.
+                    </p>
+                    <p class="admin-coverage" th:if="${seccion.registrados > 0 and seccion.registrados < seccion.matriculados}"
+                       th:text="|Hay marcas de asistencia para ${seccion.registrados} de ${seccion.matriculados} alumnos.|"></p>
+                </li>
+            </ul>
+        </section>
+        <section id="carrusel-admin" class="admin-chart prensa-pagina" sec:authorize="hasRole('ADMIN')"
+                 aria-labelledby="carrusel-titulo">
+            <div class="prensa-heading">
+                <h2 id="carrusel-titulo">Carrusel de la portada</h2>
+                <a class="button button-outline" th:href="@{/admin/noticias#recientes}">Gestionar anuncios publicados</a>
+            </div>
+            <p class="notice notice-error" th:if="${errorCarrusel}" th:text="${errorCarrusel}" role="alert"></p>
+            <p class="notice notice-success" th:if="${avisoCarrusel}" th:text="${avisoCarrusel}" role="status"></p>
+            <form class="access-card formulario-modulo" th:action="@{/admin/carrusel}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="tipo" value="AVISO">
+                <label>Título <input name="titulo" maxlength="150" required></label>
+                <label>Texto del anuncio <textarea name="contenido" maxlength="10000" rows="4" required></textarea></label>
+                <label>Imágenes <input name="fotos" type="file" accept="image/jpeg,image/png" multiple required aria-describedby="carrusel-fotos"></label>
+                <p id="carrusel-fotos">Hasta 4 fotos JPG o PNG de 3 MB cada una. Cada imagen se mostrará en una diapositiva.</p>
+                <button class="button button-red" type="submit">Publicar en el carrusel</button>
+            </form>
+        </section>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>
