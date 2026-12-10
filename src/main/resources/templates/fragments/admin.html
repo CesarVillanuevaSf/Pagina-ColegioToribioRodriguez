@@ -19,7 +19,6 @@
            th:attr="aria-current=${activa == 'agenda' ? 'page' : null}">Agenda</a>
         <a sec:authorize="hasRole('DIRECTOR')" th:href="@{/reportes/asistencia}">Reporte de asistencia</a>
         <a sec:authorize="hasAnyRole('DIRECTOR','BIBLIOTECA')" th:href="@{/reportes/biblioteca}">Uso de biblioteca</a>
-        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/dashboard#carrusel-admin}">Carrusel</a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/noticias}"
            th:attr="aria-current=${activa == 'noticias' ? 'page' : null}">Noticias y avisos</a>
         <a th:href="@{/panel}">Portal escolar</a>

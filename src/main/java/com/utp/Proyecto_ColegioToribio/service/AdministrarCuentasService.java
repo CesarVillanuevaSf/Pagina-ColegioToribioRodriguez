@@ -45,7 +45,7 @@ public class AdministrarCuentasService {
             var ps = con.prepareStatement("""
                     INSERT INTO usuario(nombre_usuario,correo_electronico,contraseña,estado,rol_id)
                     VALUES (?,?,?,1,?)
-                    """, java.sql.Statement.RETURN_GENERATED_KEYS);
+                    """, new String[] { "id" });
             ps.setString(1,visible);
             ps.setString(2,email);
             ps.setString(3,encoder.encode(clave));
@@ -136,7 +136,10 @@ public class AdministrarCuentasService {
         if (!ROLES.contains(rol)) {
             throw new IllegalArgumentException("Selecciona un rol permitido.");
         }
-        var ids = jdbc.queryForList("SELECT id FROM Roles WHERE nombre=?",Integer.class,rol);
+        var ids = jdbc.queryForList("""
+                SELECT id FROM Roles WHERE UPPER(TRIM(nombre)) IN (?, ?)
+                ORDER BY CASE WHEN UPPER(TRIM(nombre)) = ? THEN 0 ELSE 1 END, id
+                """, Integer.class, rol, "ROLE_" + rol, rol);
         if (ids.isEmpty()) {
             throw new IllegalArgumentException("El rol no está instalado. Comprueba las migraciones.");
         }

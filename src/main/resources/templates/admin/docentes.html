@@ -5,13 +5,16 @@
 <aside th:replace="~{fragments/admin :: lateral('docentes')}"></aside>
 <main class="admin-main">
     <section class="banner"><div class="content"><h1>Equipo docente</h1></div></section>
-    <section class="content" aria-label="Directorio de docentes">
+    <section class="content modulo" aria-label="Directorio de docentes">
+        <div th:replace="~{fragments/modulo :: mensajes}"></div>
+        <p><a class="button button-red" th:href="@{/admin/docentes/nuevo}">Registrar docente</a></p>
         <p class="notice" th:if="${docentes.isEmpty()}">Aún no hay docentes registrados.</p>
         <div class="cards">
             <article class="card" th:each="docente : ${docentes}">
                 <h2 th:text="|${docente.nombres} ${docente.apellidos}|"></h2>
                 <p th:text="${docente.especialidad}"></p>
                 <p th:text="${docente.correo}"></p>
+                <a class="button button-outline" th:href="@{/admin/docentes/{id}/editar(id=${docente.id})}">Editar ficha</a>
             </article>
         </div>
     </section>

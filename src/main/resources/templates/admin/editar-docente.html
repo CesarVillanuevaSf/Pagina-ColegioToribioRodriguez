@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Ficha docente')}"></head>
+<body class="admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('docentes')}"></aside>
+<main class="admin-main">
+    <section class="content modulo prensa-pagina">
+        <h1 th:text="${idDocente == null ? 'Registrar docente' : 'Editar datos del docente'}"></h1>
+        <form class="access-card formulario-modulo" th:object="${ficha}"
+              th:action="${idDocente == null} ? @{/admin/docentes/nuevo} : @{/admin/docentes/{id}/editar(id=${idDocente})}"
+              method="post">
+            <ul class="notice notice-error" th:if="${#fields.hasAnyErrors()}" role="alert">
+                <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+            </ul>
+            <label>Nombres <input th:field="*{nombres}" maxlength="60" required></label>
+            <label>Apellidos <input th:field="*{apellidos}" maxlength="60" required></label>
+            <label>DNI <input th:field="*{dni}" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required></label>
+            <label>Especialidad <input th:field="*{especialidad}" maxlength="100" required></label>
+            <label>Correo de la ficha <input type="email" th:field="*{correo}" maxlength="100" required></label>
+            <p>Usa el correo de la ficha para vincularla con una cuenta de rol Docente en Cuentas escolares.</p>
+            <div class="catalog-actions">
+                <button class="button button-red" type="submit">Guardar ficha</button>
+                <a class="button button-outline" th:href="@{/admin/docentes}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

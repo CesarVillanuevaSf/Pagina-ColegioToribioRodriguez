@@ -28,6 +28,11 @@
 
 .admin-sidebar {
     grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    overflow: auto;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -80,7 +85,7 @@
 
 @media (max-width: 740px) {
     .admin-layout { display: block; }
-    .admin-sidebar { gap: .8rem; border-right: 0; border-bottom: 4px solid #f4c547; }
+    .admin-sidebar { position: static; height: auto; overflow: visible; gap: .8rem; border-right: 0; border-bottom: 4px solid #f4c547; }
     .admin-nav { display: flex; flex-wrap: wrap; }
     .admin-sidebar form { margin-top: 0; }
 }
@@ -238,3 +243,6 @@
 .publicaciones-admin time, .publicacion-tipo { font-size: .83rem; color: var(--muted); }
 .publicacion-miniaturas { display: flex; flex-wrap: wrap; gap: .5rem; }
 .publicacion-miniaturas .publicacion-imagen { width: 6rem; border-radius: .3rem; }
+
+.formulario-modulo .cuenta-activa { display: flex; align-items: center; gap: .5rem; }
+.formulario-modulo .cuenta-activa input { width: 1rem; height: 1rem; min-height: 0; margin: 0; accent-color: var(--red); }

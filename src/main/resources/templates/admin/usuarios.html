@@ -24,9 +24,10 @@
         th:action="@{/admin/usuarios/{id}(id=${c.id})}">
     <h2 th:text="${c.nombre}"></h2><p th:text="${c.correo}"></p>
     <label>Rol <select name="rol" required>
+      <option value="" disabled th:selected="${!roles.contains(c.rol)}">Selecciona un rol</option>
       <option th:each="r : ${roles}" th:text="${r}" th:value="${r}" th:selected="${r == c.rol}"></option>
     </select></label>
-    <label><span><input type="checkbox" name="activa" value="true" th:checked="${c.activa}"> Cuenta activa</span></label>
+    <label class="cuenta-activa"><input type="checkbox" name="activa" value="true" th:checked="${c.activa}"> Cuenta activa</label>
     <label>Restablecer contraseña <input type="password" name="clave" autocomplete="new-password" minlength="12" maxlength="72"></label>
     <button class="button button-dark">Guardar cambios</button>
     </form>

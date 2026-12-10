@@ -289,6 +289,40 @@ class ApplicationTests {
     }
 
     @Test
+    void conservaElRolDocenteHistoricoYPermiteAdministrarSuFicha() throws Exception {
+        jdbc.update("UPDATE Roles SET nombre = 'Docente' WHERE nombre = 'DOCENTE'");
+        String cuentas = mvc.perform(get("/admin/usuarios").with(user(ADMIN).roles("ADMIN")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        String fichaCuenta = cuentas.split("action=\"/admin/usuarios/111\"", 2)[1].split("</form>", 2)[0];
+        org.junit.jupiter.api.Assertions.assertTrue(
+                fichaCuenta.contains("value=\"DOCENTE\" selected=\"selected\""));
+        mvc.perform(post("/admin/usuarios/111").with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("rol", "DOCENTE").param("activa", "true"))
+                .andExpect(redirectedUrl("/admin/usuarios"));
+        assertEquals("Docente", jdbc.queryForObject("""
+                SELECT r.nombre FROM usuario u JOIN Roles r ON r.id = u.rol_id WHERE u.id = 111
+                """, String.class));
+
+        mvc.perform(get("/admin/docentes/31/editar").with(user(ADMIN).roles("ADMIN")))
+                .andExpect(status().isOk());
+        mvc.perform(post("/admin/docentes/31/editar").with(user(DOCENTE).roles("DOCENTE")).with(csrf()))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/admin/docentes/31/editar").with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("nombres", "Ana").param("apellidos", "Docente").param("dni", "00000031")
+                .param("especialidad", "Inglés").param("correo", DOCENTE))
+                .andExpect(redirectedUrl("/admin/docentes"));
+        assertEquals("Inglés", jdbc.queryForObject("SELECT especialidad FROM docente WHERE id = 31", String.class));
+        assertEquals(111, jdbc.queryForObject("SELECT usuario_id FROM docente WHERE id = 31", Integer.class));
+
+        mvc.perform(post("/admin/docentes/nuevo").with(user(ADMIN).roles("ADMIN")).with(csrf())
+                .param("nombres", "Nueva").param("apellidos", "Docente").param("dni", "00000062")
+                .param("especialidad", "Ciencias").param("correo", "nueva@example.test"))
+                .andExpect(redirectedUrl("/admin/docentes"));
+        assertEquals(1, jdbc.queryForObject(
+                "SELECT COUNT(*) FROM docente WHERE correo_electronico = 'nueva@example.test'", Integer.class));
+    }
+
+    @Test
     void tableroCuentaUnaVezCadaAlumnoPorSeccionYFecha() throws Exception {
         jdbc.update("INSERT INTO curso(id, nombre_curso) VALUES (22, 'Comunicación')");
         jdbc.update("INSERT INTO asignacion(id, docente_id, curso_id, aula_id) VALUES (43, 31, 22, 11)");
