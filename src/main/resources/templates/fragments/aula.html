@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<fieldset class="aula-campos" th:fragment="campos">
+    <legend>Sección y año escolar</legend>
+    <label>Nivel
+        <select th:field="*{aula.nivel}" required>
+            <option value="">Selecciona</option>
+            <option value="Primaria">Primaria</option>
+            <option value="Secundaria">Secundaria</option>
+        </select>
+    </label>
+    <label>Grado
+        <select th:field="*{aula.grado}" required>
+            <option value="">Selecciona</option>
+            <option th:each="grado : ${#numbers.sequence(1, 7)}" th:value="${grado}" th:text="${grado}"></option>
+        </select>
+    </label>
+    <label>Sección
+        <select th:field="*{aula.seccion}" required>
+            <option value="">Selecciona</option>
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+        </select>
+    </label>
+    <label>Año <input type="number" min="2000" max="2100" th:field="*{aula.anio}" required></label>
+</fieldset>
+</body>
+</html>

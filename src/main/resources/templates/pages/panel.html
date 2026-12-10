@@ -13,7 +13,10 @@
 <section class="content modulo cursos-panel" th:if="${perfilAlumno != null or perfilDocente != null}">
     <h2>Cursos del año</h2>
     <ul class="perfil-lista" th:if="${perfilAlumno != null and !perfilAlumno.cursos.isEmpty()}">
-        <li th:each="curso : ${perfilAlumno.cursos}" th:text="${curso}"></li>
+        <li th:each="curso : ${perfilAlumno.cursos}">
+                        <strong th:text="${curso.curso}"></strong>
+                        <span th:text="${curso.docente}"></span>
+                    </li>
     </ul>
     <ul class="perfil-lista" th:if="${perfilDocente != null and !perfilDocente.cursos.isEmpty()}">
         <li th:each="curso : ${perfilDocente.cursos}" th:text="|${curso.curso} · ${curso.nivel} ${curso.grado} ${curso.seccion}|"></li>

@@ -42,17 +42,19 @@ public class PerfilAcademicoRepository {
                 f.getString(4), f.getString(5)), correo).stream().findFirst();
     }
 
-    public List<String> cursosAlumno(String correo, int anio) {
-        return jdbc.queryForList("""
-                SELECT DISTINCT c.nombre_curso
+    public List<CursoAlumno> cursosAlumno(String correo, int anio) {
+        return jdbc.query("""
+                SELECT DISTINCT c.nombre_curso, d.nombres, d.apellidos
                 FROM alumno al
                 JOIN usuario u ON u.id = al.usuario_id
                 JOIN aula a ON a.id = al.aula_id
                 JOIN asignacion s ON s.aula_id = a.id
                 JOIN curso c ON c.id = s.curso_id
+                LEFT JOIN docente d ON d.id = s.docente_id
                 WHERE u.correo_electronico = ? AND a.año_academico = ?
-                ORDER BY c.nombre_curso
-                """, String.class, correo, anio);
+                ORDER BY c.nombre_curso, d.nombres, d.apellidos
+                """, (fila, indice) -> new CursoAlumno(fila.getString(1), fila.getString(2) == null
+                ? "Sin docente asignado" : fila.getString(2) + " " + fila.getString(3)), correo, anio);
     }
 
     public List<CursoDocente> cursosDocente(String correo, int anio) {
@@ -88,6 +90,9 @@ public class PerfilAcademicoRepository {
     }
 
     public record Docente(String nombres, String apellidos, String dni, String especialidad, String correo) {
+    }
+
+    public record CursoAlumno(String curso, String docente) {
     }
 
     public record CursoDocente(String curso, String nivel, int grado, String seccion) {
