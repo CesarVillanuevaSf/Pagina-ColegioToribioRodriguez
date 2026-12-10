@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.utp.Proyecto_ColegioToribio.dto.ActividadForm;
+import com.utp.Proyecto_ColegioToribio.dto.LibroForm;
 import com.utp.Proyecto_ColegioToribio.repository.AsistenciaAcademicaRepository;
 import com.utp.Proyecto_ColegioToribio.repository.BibliotecaRepository;
 
@@ -185,7 +186,7 @@ public class DatosDemoService {
 
     private void cargarLibro(String titulo, String categoria, int anio, List<String> contenido) throws IOException {
         int idCategoria = jdbc.queryForObject("SELECT id FROM categoria WHERE nombre_categoria=?", Integer.class, categoria);
-        var datos = new BibliotecaService.Datos(titulo, "Equipo de demostración", "Material ficticio escolar", anio, idCategoria);
+        var datos = new LibroForm(titulo, "Equipo de demostración", "Material ficticio escolar", anio, idCategoria);
         biblioteca.guardar(null, datos, new PdfDeMuestra(pdf.crear(titulo, contenido)), ACTOR);
     }
 

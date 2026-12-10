@@ -17,9 +17,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.utp.Proyecto_ColegioToribio.dto.LibroForm;
 import com.utp.Proyecto_ColegioToribio.repository.BibliotecaRepository;
 import com.utp.Proyecto_ColegioToribio.service.BibliotecaService;
-import com.utp.Proyecto_ColegioToribio.service.BibliotecaService.Datos;
 
 @Controller
 public class BibliotecaController {
@@ -33,8 +33,8 @@ public class BibliotecaController {
     }
 
     @GetMapping("/biblioteca")
-    public String catalogo(@RequestParam(required=false) String titulo, @RequestParam(required=false) String autor,
-            @RequestParam(required=false) Integer categoria, @RequestParam(defaultValue="0") int pagina, Model model) {
+    public String catalogo(@RequestParam(required = false) String titulo, @RequestParam(required = false) String autor,
+            @RequestParam(required = false) Integer categoria, @RequestParam(defaultValue = "0") int pagina, Model model) {
         listado(model, titulo, autor, categoria, pagina, false);
         return "pages/biblioteca";
     }
@@ -62,26 +62,26 @@ public class BibliotecaController {
     }
 
     @GetMapping("/admin/biblioteca")
-    public String administrar(@RequestParam(defaultValue="0") int pagina, Model model) {
+    public String administrar(@RequestParam(defaultValue = "0") int pagina, Model model) {
         listado(model, null, null, null, pagina, true);
         return "admin/biblioteca";
     }
 
     @GetMapping("/admin/biblioteca/nuevo")
     public String nuevo(Model modelo) {
-        return formulario(modelo, null, new Datos("", "", "", null, null), null);
+        return formulario(modelo, null, new LibroForm("", "", "", null, null), null);
     }
 
     @GetMapping("/admin/biblioteca/{id}/editar")
     public String editar(@PathVariable int id, Model modelo) {
         var libro = servicio.libro(id, true);
-        return formulario(modelo, id, new Datos(libro.titulo(), libro.autor(), libro.editorial(),
+        return formulario(modelo, id, new LibroForm(libro.titulo(), libro.autor(), libro.editorial(),
                 libro.anio(), libro.categoriaId()), null);
     }
 
     @PostMapping({"/admin/biblioteca/nuevo", "/admin/biblioteca/{id}/editar"})
-    public String guardar(@PathVariable(required=false) Integer id, @ModelAttribute Datos datos,
-            @RequestParam(required=false) MultipartFile pdf, Principal cuenta, Model modelo, RedirectAttributes flash) {
+    public String guardar(@PathVariable(required = false) Integer id, @ModelAttribute("datos") LibroForm datos,
+            @RequestParam(required = false) MultipartFile pdf, Principal cuenta, Model modelo, RedirectAttributes flash) {
         try {
             servicio.guardar(id, datos, pdf, cuenta.getName());
         } catch (IllegalArgumentException | org.springframework.dao.DataAccessException e) {
@@ -105,7 +105,7 @@ public class BibliotecaController {
         return "redirect:/admin/biblioteca";
     }
 
-    private String formulario(Model modelo, Integer id, Datos datos, String error) {
+    private String formulario(Model modelo, Integer id, LibroForm datos, String error) {
         modelo.addAttribute("id", id);
         modelo.addAttribute("datos", datos);
         modelo.addAttribute("error", error);
@@ -116,7 +116,7 @@ public class BibliotecaController {
     private void listado(Model model, String titulo, String autor, Integer categoria, int pagina, boolean admin) {
         titulo = criterio(titulo);
         autor = criterio(autor);
-        int indice = Math.clamp(pagina,0,10000);
+        int indice = Math.clamp(pagina, 0, 10000);
         List<BibliotecaRepository.Libro> libros = repo.buscar(titulo, autor, categoria, admin, indice * PAGINA, PAGINA + 1);
         model.addAttribute("libros", libros.stream().limit(PAGINA).toList());
         model.addAttribute("categorias", repo.categorias());

@@ -5,20 +5,20 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.utp.Proyecto_ColegioToribio.service.GestionEscolarService;
+import com.utp.Proyecto_ColegioToribio.service.DocenteService;
 
 @Controller
 @RequestMapping("/admin")
-public class AdminGestionController {
-    private final GestionEscolarService gestion;
+public class AdminDocentesController {
+    private final DocenteService docentes;
 
-    public AdminGestionController(GestionEscolarService gestion) {
-        this.gestion = gestion;
+    public AdminDocentesController(DocenteService docentes) {
+        this.docentes = docentes;
     }
 
     @GetMapping("/docentes")
     public String docentes(Model modelo) {
-        modelo.addAttribute("docentes", gestion.docentes());
+        modelo.addAttribute("docentes", docentes.docentes());
         return "admin/docentes";
     }
 }

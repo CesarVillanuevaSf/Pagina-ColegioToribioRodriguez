@@ -1,14 +1,16 @@
 package com.utp.Proyecto_ColegioToribio.repository;
 
 import java.util.List;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class GestionEscolarRepository {
+public class DocenteRepository {
+
     private final JdbcTemplate jdbc;
 
-    public GestionEscolarRepository(JdbcTemplate jdbc) {
+    public DocenteRepository(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
 
@@ -20,5 +22,6 @@ public class GestionEscolarRepository {
                 fila.getString(3), fila.getString(4)));
     }
 
-    public record Docente(String nombres, String apellidos, String especialidad, String correo) {}
+    public record Docente(String nombres, String apellidos, String especialidad, String correo) {
+    }
 }

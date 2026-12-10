@@ -5,15 +5,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.utp.Proyecto_ColegioToribio.service.PortalEscolarService;
+import com.utp.Proyecto_ColegioToribio.service.IndicadoresEscolaresService;
 
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
 
-    private final PortalEscolarService portal;
+    private final IndicadoresEscolaresService portal;
 
-    public AdminController(PortalEscolarService portal) {
+    public AdminController(IndicadoresEscolaresService portal) {
         this.portal = portal;
     }
 

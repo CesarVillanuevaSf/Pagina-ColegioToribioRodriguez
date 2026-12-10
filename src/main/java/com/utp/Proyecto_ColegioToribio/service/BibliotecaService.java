@@ -13,6 +13,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.utp.Proyecto_ColegioToribio.dto.LibroForm;
 import com.utp.Proyecto_ColegioToribio.repository.AsistenciaAcademicaRepository;
 import com.utp.Proyecto_ColegioToribio.repository.BibliotecaRepository;
 import com.utp.Proyecto_ColegioToribio.repository.BibliotecaRepository.Libro;
@@ -36,7 +37,7 @@ public class BibliotecaService {
     }
 
     @Transactional
-    public void guardar(Integer id, Datos datos, MultipartFile archivo, String actor) {
+    public void guardar(Integer id, LibroForm datos, MultipartFile archivo, String actor) {
         String titulo = normalizar(datos.titulo(),150,"título");
         String autor = normalizar(datos.autor(),100,"autor");
         String editorial = normalizar(datos.editorial(),100,"editorial");
@@ -108,5 +109,4 @@ public class BibliotecaService {
         return valor;
     }
 
-    public record Datos(String titulo, String autor, String editorial, Integer anio, Integer categoria) {}
 }
