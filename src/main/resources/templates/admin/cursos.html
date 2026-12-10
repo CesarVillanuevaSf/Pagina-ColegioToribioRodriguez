@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Cursos')}" ></head>
+<body class="admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('cursos')}"></aside>
+<main class="admin-main">
+    <section class="content modulo prensa-pagina">
+        <h1>Cursos</h1>
+        <div th:replace="~{fragments/modulo :: mensajes}"></div>
+        <p th:if="${docentes.isEmpty()}" class="notice">Registra un docente en Equipo docente antes de asignar un curso.</p>
+        <form th:unless="${docentes.isEmpty()}" class="access-card formulario-modulo"
+              th:action="@{/admin/cursos}" th:object="${formulario}" method="post">
+            <h2>Asignar curso a una sección</h2>
+            <ul th:if="${#fields.hasAnyErrors()}" class="notice notice-error" role="alert">
+                <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+            </ul>
+            <label>Curso <input th:field="*{curso}" list="catalogo-cursos" maxlength="100" required></label>
+            <datalist id="catalogo-cursos"><option th:each="curso : ${cursos}" th:value="${curso}"></option></datalist>
+            <label>Docente encargado
+                <select th:field="*{docente}" required>
+                    <option value="">Selecciona</option>
+                    <option th:each="d : ${docentes}" th:value="${d.id}"
+                            th:text="|${d.nombres} ${d.apellidos} · ${d.especialidad}|"></option>
+                </select>
+            </label>
+            <fieldset th:replace="~{fragments/aula :: campos}"></fieldset>
+            <button class="button button-red" type="submit">Asignar curso</button>
+        </form>
+    </section>
+    <section class="content modulo" aria-labelledby="asignaciones">
+        <h2 id="asignaciones">Cursos por sección</h2>
+        <p th:if="${asignaciones.isEmpty()}">Todavía no hay cursos asignados.</p>
+        <div class="table-wrap" th:unless="${asignaciones.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Curso</th><th scope="col">Docente</th><th scope="col">Sección</th><th scope="col">Año</th></tr></thead>
+                <tbody>
+                <tr th:each="a : ${asignaciones}">
+                    <th scope="row" th:text="${a.curso}"></th>
+                    <td th:text="${a.docente}"></td>
+                    <td th:text="|${a.nivel} ${a.grado} ${a.seccion}|"></td>
+                    <td th:text="${a.anio}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>

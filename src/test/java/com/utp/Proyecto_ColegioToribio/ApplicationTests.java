@@ -323,6 +323,48 @@ class ApplicationTests {
     }
 
     @Test
+    void asignaCursosAlAulaYElAlumnoSoloVeSuMatricula() throws Exception {
+        var admin = user(ADMIN).roles("ADMIN");
+        var alumno = user(ALUMNO).roles("ALUMNO");
+        String anio = Integer.toString(HOY.getYear() + 1);
+
+        mvc.perform(get("/admin/cursos").with(admin)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Docente encargado")));
+        mvc.perform(get("/admin/matriculas").with(admin)).andExpect(status().isOk());
+        mvc.perform(get("/admin/matriculas/51/editar").with(admin)).andExpect(status().isOk());
+        mvc.perform(post("/admin/matriculas/51/editar").with(alumno).with(csrf()))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/admin/cursos").with(admin).with(csrf())
+                .param("curso", "Curso de séptimo").param("docente", "31")
+                .param("aula.nivel", "Primaria").param("aula.grado", "7")
+                .param("aula.seccion", "C").param("aula.anio", anio))
+                .andExpect(redirectedUrl("/admin/cursos"));
+        mvc.perform(post("/admin/cursos").with(admin).with(csrf())
+                .param("curso", "Curso de otra sección").param("docente", "32")
+                .param("aula.nivel", "Primaria").param("aula.grado", "7")
+                .param("aula.seccion", "B").param("aula.anio", anio))
+                .andExpect(redirectedUrl("/admin/cursos"));
+        mvc.perform(post("/admin/matriculas/51/editar").with(admin).with(csrf())
+                .param("codigo", "AL-01").param("nombres", "Ada").param("apellidos", "Quispe")
+                .param("aula.nivel", "Primaria").param("aula.grado", "7")
+                .param("aula.seccion", "C").param("aula.anio", anio))
+                .andExpect(redirectedUrl("/admin/matriculas"));
+        mvc.perform(get("/perfil").with(alumno).param("seccion", "B"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Primaria 7 C")))
+                .andExpect(content().string(containsString("Curso de séptimo")))
+                .andExpect(content().string(containsString("Ana Docente")))
+                .andExpect(content().string(not(containsString("Curso de otra sección"))));
+        mvc.perform(post("/admin/matriculas").with(admin).with(csrf())
+                .param("codigo", "AL-NUEVO").param("nombres", "Alumna").param("apellidos", "Nueva")
+                .param("aula.nivel", "Secundaria").param("aula.grado", "8")
+                .param("aula.seccion", "A").param("aula.anio", anio))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("notice-error")));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM alumno WHERE codigo_alumno = 'AL-NUEVO'",
+                Integer.class));
+    }
+
+    @Test
     void tableroCuentaUnaVezCadaAlumnoPorSeccionYFecha() throws Exception {
         jdbc.update("INSERT INTO curso(id, nombre_curso) VALUES (22, 'Comunicación')");
         jdbc.update("INSERT INTO asignacion(id, docente_id, curso_id, aula_id) VALUES (43, 31, 22, 11)");

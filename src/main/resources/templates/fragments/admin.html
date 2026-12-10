@@ -13,6 +13,10 @@
            th:attr="aria-current=${activa == 'cuentas' ? 'page' : null}">Cuentas escolares</a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/docentes}"
            th:attr="aria-current=${activa == 'docentes' ? 'page' : null}">Equipo docente</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/cursos}"
+           th:attr="aria-current=${activa == 'cursos' ? 'page' : null}">Cursos</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/matriculas}"
+           th:attr="aria-current=${activa == 'matriculas' ? 'page' : null}">Matrícula</a>
         <a sec:authorize="hasAnyRole('ADMIN','BIBLIOTECA')" th:href="@{/admin/biblioteca}"
            th:attr="aria-current=${activa == 'biblioteca' ? 'page' : null}">Biblioteca</a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/agenda}"

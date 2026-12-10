@@ -31,7 +31,10 @@
                 <h2 id="cursos-alumno" th:text="|Cursos de ${perfilAlumno.anio}|"></h2>
                 <p th:if="${perfilAlumno.cursos.isEmpty()}">Aún no hay cursos asignados a tu aula para este año.</p>
                 <ul class="perfil-lista" th:unless="${perfilAlumno.cursos.isEmpty()}">
-                    <li th:each="curso : ${perfilAlumno.cursos}" th:text="${curso}"></li>
+                    <li th:each="curso : ${perfilAlumno.cursos}">
+                        <strong th:text="${curso.curso}"></strong>
+                        <span th:text="${curso.docente}"></span>
+                    </li>
                 </ul>
             </section>
             <section class="perfil-card" aria-labelledby="lecturas-alumno">

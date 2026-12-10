@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/modulo :: head('Matrícula escolar')}"></head>
+<body class="admin-layout">
+<aside th:replace="~{fragments/admin :: lateral('matriculas')}"></aside>
+<main class="admin-main">
+    <section class="content modulo prensa-pagina">
+        <h1>Matrícula escolar</h1>
+        <div th:replace="~{fragments/modulo :: mensajes}"></div>
+        <form class="access-card formulario-modulo" th:object="${formulario}" method="post"
+              th:action="${idMatricula == null} ? @{/admin/matriculas} : @{/admin/matriculas/{id}/editar(id=${idMatricula})}">
+            <h2 th:text="${idMatricula == null ? 'Registrar alumno' : 'Editar matrícula'}"></h2>
+            <ul th:if="${#fields.hasAnyErrors()}" class="notice notice-error" role="alert">
+                <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+            </ul>
+            <label>Código de alumno <input th:field="*{codigo}" maxlength="20" required></label>
+            <label>Nombres <input th:field="*{nombres}" maxlength="100" required></label>
+            <label>Apellidos <input th:field="*{apellidos}" maxlength="100" required></label>
+            <fieldset th:replace="~{fragments/aula :: campos}"></fieldset>
+            <p>Para habilitar el acceso al portal, vincula este código a una cuenta de alumno en Cuentas escolares.</p>
+            <div class="catalog-actions">
+                <button class="button button-red" type="submit">Guardar matrícula</button>
+                <a class="button button-outline" th:if="${idMatricula != null}" th:href="@{/admin/matriculas}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+    <section class="content modulo" aria-labelledby="matriculados">
+        <h2 id="matriculados">Alumnos registrados</h2>
+        <p th:if="${matriculas.isEmpty()}">Todavía no hay alumnos registrados.</p>
+        <div class="table-wrap" th:unless="${matriculas.isEmpty()}">
+            <table>
+                <thead><tr><th scope="col">Alumno</th><th scope="col">Código</th><th scope="col">Sección</th><th scope="col">Año</th><th scope="col">Acción</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${matriculas}">
+                    <th scope="row" th:text="|${m.nombres} ${m.apellidos}|"></th>
+                    <td th:text="${m.codigo}"></td>
+                    <td th:text="${m.nivel == null ? 'Sin asignar' : m.nivel + ' ' + m.grado + ' ' + m.seccion}"></td>
+                    <td th:text="${m.anio ?: 'Sin asignar'}"></td>
+                    <td><a class="button catalog-edit" th:href="@{/admin/matriculas/{id}/editar(id=${m.id})}">Editar matrícula</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/navegacion :: pie}"></footer>
+</body>
+</html>
